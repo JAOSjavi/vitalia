@@ -1,7 +1,7 @@
 # Alcance y flujo principal
 
 **Fase del ciclo de vida:** Planificación
-**Versión:** 2.2 · 26 de octubre de 2026
+**Versión:** 2.3 · 26 de noviembre de 2026
 
 ---
 
@@ -43,10 +43,9 @@ No es un producto para vender a otros consultorios. Se construye para uno.
 - Cuentas para menores de edad.
 - Catálogo de medicamentos, aviso de interacciones y recordatorios de cada toma.
 - Recordatorios por WhatsApp y medición de adherencia.
-- Factura electrónica de la consulta con Factus. Por ahora solo existe un botón de cobro sin función.
-- Agente de voz para manejar citas.
-- Ingreso con código por SMS.
 - Reporte RIPS.
+
+La factura electrónica con Factus entró con D-35; el ingreso con código por SMS y el agente de voz para manejar citas, con D-39 y D-41 en el [bloque 4](06-bloque-4.md).
 
 **Fuera del producto.**
 

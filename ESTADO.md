@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha:** 10 de noviembre de 2026
+**Fecha:** 26 de noviembre de 2026
 **Para qué sirve este archivo:** retomar el trabajo sin releer las conversaciones. Léalo primero. El detalle técnico de cada paso del desarrollo está en [estado_desarrollo.md](estado_desarrollo.md).
 
 ---
@@ -76,6 +76,8 @@ En orden de urgencia. Ninguna clave pasa por el chat ni entra al repositorio: to
 | 8 | **Revisar el lienzo** | El tablero "Paciente · Inicio" del artefacto quedó borrado salvo la barra de abajo. La copia completa está en `diseno/lienzo/Main.dc.html`. Decir si se borró a propósito | — |
 
 ## 5. Lo que sigue
+
+**Bloque 4, planeado el 26 de noviembre:** perfil con datos, foto y contraseña; el logo del médico Jaime Lozano; despliegue; entrar con SMS y con Google; y un agente de voz con ElevenLabs para que los pacientes registrados gestionen sus citas por teléfono. Decisiones D-37 a D-42. El orden, las historias HU-048 a HU-057 y lo que se necesita del dueño están en [planificacion/06-bloque-4.md](planificacion/06-bloque-4.md). La lista de 5.1 a 5.4 sigue valiendo y entra en ese orden donde corresponde.
 
 ### 5.1 Inmediato, sin depender de nadie
 
