@@ -1,6 +1,6 @@
 # E11 — Marca y experiencia
 
-**Objetivo:** que la aplicación se reconozca como la del consultorio y que los detalles hagan fácil usarla.
+**Objetivo:** que la aplicación se reconozca por su logo y que los detalles hagan fácil usarla.
 
 | Dato | Valor |
 |---|---|
@@ -12,7 +12,7 @@
 
 | ID | Historia | Rol | Prioridad | Puntos |
 |---|---|---|---|---|
-| HU-051 | [Logo del consultorio en la aplicación](HU-051-logo-del-consultorio.md) | Paciente, Médico | Should | 3 |
+| HU-051 | [Logo de Vitalia en la aplicación](HU-051-logo-de-vitalia.md) | Paciente, Médico | Should | 3 |
 
 Los detalles de interfaz de la etapa 7 del [bloque 4](../../planificacion/06-bloque-4.md) entran aquí cuando el dueño los elija.
 

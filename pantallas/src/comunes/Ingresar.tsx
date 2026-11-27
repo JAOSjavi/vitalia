@@ -57,7 +57,7 @@ export function Ingresar() {
       <header className="ingresar__encabezado">
         <Marca tamano="grande" />
         <div className="ingresar__titulo">
-          <h1>Bienvenido</h1>
+          <h1>Bienvenido a Vitalia</h1>
           <span className="texto-suave">
             {nombre ? `${nombre} · Medicina general` : "Medicina general"}
           </span>

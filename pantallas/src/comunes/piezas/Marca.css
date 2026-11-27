@@ -4,18 +4,28 @@
   gap: 10px;
 }
 
-/* El rombo trae su propio fondo blanco: se lee igual en el tema claro y en el oscuro. */
+/* El negro del logo toma el color del texto: se lee en el tema claro y en el oscuro. */
 .marca__logo {
   display: block;
   flex: none;
+  color: var(--tinta);
+}
+
+.marca--pequena .marca__logo {
+  width: 40px;
+  height: 40px;
+}
+
+.marca--grande .marca__logo {
+  width: 76px;
+  height: 76px;
 }
 
 .marca__nombre {
   font-family: var(--letra-titulo);
-  font-size: 22px;
-  line-height: 24px;
+  font-size: 25px;
+  line-height: 26px;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  white-space: nowrap;
 }

@@ -1,19 +1,22 @@
 # Marca
 
-El logo del médico Jaime Lozano (D-42, HU-051).
+El logo de Vitalia (D-44, HU-051): un techo en tres tonos de verde azulado, una M que se une a dos manos abiertas, la palabra "vitalia" y dos hojas.
 
 | Archivo | Qué es |
 |---|---|
-| `logo-foto-original.png` | La foto del logo que entregó el dueño el 26 de noviembre |
-| `logo-gemini.jpg` | La versión redibujada con Gemini, con los colores de la app. Es la fuente del vector |
-| `vectorizar.py` | Saca los contornos de la imagen con precisión de subpíxel y deja sus polígonos |
-| `fondo_e_iconos.py` | Arma los SVG con el fondo blanco y dibuja los íconos PNG |
+| `logo-vitalia.jpg` | La imagen que entregó el dueño el 27 de noviembre, hecha con Gemini. Es la fuente del vector |
+| `vectorizar.py` | Saca los contornos de la imagen con precisión de subpíxel y deja sus polígonos en un JSON |
+| `armar.py` | Arma los SVG, los íconos PNG y la pieza `LogoVitalia.tsx` de las pantallas |
 
 Para volver a generarlos, con el Python del computador (necesita Pillow y numpy):
 
 ```
-python -I vectorizar.py logo-gemini.jpg salida
-python -I fondo_e_iconos.py salida ../../pantallas/public/marca
+python -I vectorizar.py logo-vitalia.jpg poligonos.json
+python -I armar.py poligonos.json ../../pantallas/public/marca ../../pantallas/src/comunes/piezas/LogoVitalia.tsx
 ```
 
-Los colores salen de la app: `#1FB8A6` el tono claro y `#0A7D72` el oscuro (D-34). La carpeta `salida` es de trabajo y no entra al repositorio.
+`poligonos.json` es de trabajo y no entra al repositorio.
+
+**Colores.** Los tres tonos se llevaron a la escala del acento de la app (D-34): `#1FB8A6`, `#14998C` y `#0A7D72`; Gemini había usado `#4CBEB7`, `#2B9C98` y `#197574`. En las pantallas el negro toma el color del texto, para que el logo se lea en el tema oscuro; en los archivos sueltos y los íconos es `#201F1E`.
+
+**Versiones.** En los menús, el ingreso y los íconos va el techo con la M y las manos (`icono-vitalia.svg`). El logo completo, con la palabra y las hojas, es `logo-vitalia.svg`.

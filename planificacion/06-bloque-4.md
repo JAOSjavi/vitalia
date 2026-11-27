@@ -3,7 +3,7 @@
 **Fase del ciclo de vida:** Planificación
 **Versión:** 1.0 · 26 de noviembre de 2026
 
-Plan de lo que pidió el dueño del proyecto el 26 de noviembre: un perfil completo, el logo del médico, entrar con Google o con SMS y un agente de voz que gestione citas por teléfono. Las decisiones están en [04-decisiones-y-supuestos.md](04-decisiones-y-supuestos.md), de D-37 a D-42 y de S-28 a S-31.
+Plan de lo que pidió el dueño del proyecto el 26 de noviembre: un perfil completo, un logo propio, entrar con Google o con SMS y un agente de voz que gestione citas por teléfono. Las decisiones están en [04-decisiones-y-supuestos.md](04-decisiones-y-supuestos.md), de D-37 a D-42 y de S-28 a S-31.
 
 Las historias van aquí con sus criterios principales. Su archivo en `historias-de-usuario/` se escribe cuando la etapa entra a Planificación en el [tablero](05-kanban.md).
 
@@ -19,7 +19,7 @@ Las historias van aquí con sus criterios principales. Su archivo en `historias-
 | Entrar con SMS | Código de 6 dígitos al celular registrado. También sirve para recuperar la contraseña | D-39 |
 | Quitar la firma con contraseña | El cierre de la atención se confirma sin escribir la contraseña | D-40 |
 | Agendar con una llamada | Agente de voz para pacientes registrados, solo para citas | D-41 |
-| Logo propio | El logo del médico Jaime Lozano | D-42 |
+| Logo propio | El logo de Vitalia que entregó el dueño; antes, por unas horas, el del médico Jaime Lozano | D-44 (reemplaza a D-42) |
 | Detalles de interfaz | Tres van dentro de las historias; los demás se eligen (sección 3, etapa 7) | — |
 
 ## 2. Orden
@@ -56,11 +56,7 @@ También va aquí el cierre de la atención sin contraseña (D-40), que es un ca
 
 ### Etapa 2 · Marca
 
-HU-051. Antes de construir, se muestran opciones lado a lado:
-- El logo en el ingreso y en el menú.
-- El acento de la aplicación: el verde azulado actual frente a los verdes del logo (S-30).
-
-La foto que llegó es pequeña y está borrosa. Con el archivo original queda exacto; sin él, se redibuja a partir de la foto.
+HU-051. Hecha el 27 de noviembre con el logo de Vitalia que entregó el dueño (D-44): el techo con la M y las manos junto al nombre Vitalia, en los menús, el ingreso, la pestaña y los íconos del celular.
 
 ### Etapa 3 · Despliegue
 
@@ -123,7 +119,7 @@ Los demás se eligen:
 | HU-048 | Mi perfil | E1 | Paciente, Médico | 3 |
 | HU-049 | Foto de perfil | E1 | Paciente, Médico | 3 |
 | HU-050 | Cambiar la contraseña | E1 | Paciente, Médico | 2 |
-| HU-051 | Logo del consultorio en la aplicación | E11 | Paciente, Médico | 3 |
+| HU-051 | Logo de Vitalia en la aplicación | E11 | Paciente, Médico | 3 |
 | HU-052 | Entrar con un código por SMS | E1 | Paciente, Médico | 5 |
 | HU-053 | Entrar con Google | E1 | Paciente, Médico | 5 |
 | HU-054 | Identificar a quien llama | E10 | Paciente | 5 |
@@ -162,14 +158,9 @@ Se suman las que ya existían y se completan aquí: HU-005, HU-027, HU-040 y HU-
 - **CA-3** · Dado que la cambio, cuando termina, entonces se cierran mis otras sesiones y la de este equipo sigue abierta.
 - **CA-4** · El cambio queda en la bitácora, sin la contraseña.
 
-### HU-051 · Logo del consultorio en la aplicación
+### HU-051 · Logo de Vitalia en la aplicación
 
-> Como médico, quiero que la aplicación lleve mi logo, para que mis pacientes la reconozcan como de mi consultorio.
-
-- **CA-1** · El logo JL, redibujado en vector, aparece en el ingreso, en el registro y en los menús, nítido en el tema claro y en el oscuro.
-- **CA-2** · La pestaña del navegador muestra el rombo.
-- **CA-3** · Dado que uso el celular, cuando agrego la aplicación a la pantalla de inicio, entonces aparece con el rombo y su nombre.
-- **CA-4** · Puesto lado a lado con el original, coinciden la forma, las proporciones y los colores.
+Hecha. Criterios y cómo quedó en [su archivo](../historias-de-usuario/E11-marca-y-experiencia/HU-051-logo-de-vitalia.md).
 
 ### HU-052 · Entrar con un código por SMS
 
