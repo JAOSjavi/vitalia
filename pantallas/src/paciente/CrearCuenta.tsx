@@ -107,7 +107,7 @@ export default function CrearCuenta() {
 
   function mostrarFallo(error: unknown) {
     if (!(error instanceof ErrorDeApi)) {
-      setAviso("No se pudo conectar con Vitalia. Revise su conexión e intente de nuevo.");
+      setAviso("No se pudo conectar. Revise su conexión e intente de nuevo.");
       return;
     }
     const campos = Object.entries(error.campos) as [keyof Formulario, string][];

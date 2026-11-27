@@ -82,7 +82,7 @@ export function NuevaCita() {
       navegar("/medico/hoy");
     } catch (error) {
       if (!(error instanceof ErrorDeApi)) {
-        setFallo("No se pudo conectar con Vitalia. Intente de nuevo.");
+        setFallo("No se pudo conectar. Intente de nuevo.");
       } else if (error.codigo === "fuera_de_horario") {
         setFallo(
           <>

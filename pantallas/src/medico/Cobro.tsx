@@ -55,7 +55,7 @@ export function Cobro() {
         )}
       </div>
       <p className="texto-suave cobro__ayuda">
-        Las citas atendidas de los últimos 30 días. Al cobrar, Vitalia emite la
+        Las citas atendidas de los últimos 30 días. Al cobrar, se emite la
         factura electrónica con Factus y la DIAN la valida en unos segundos.
       </p>
 

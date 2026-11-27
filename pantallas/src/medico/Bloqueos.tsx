@@ -109,7 +109,7 @@ export function Bloqueos() {
       } else if (error instanceof ErrorDeApi) {
         setErrores(Object.keys(error.campos).length ? error.campos : { general: error.message });
       } else {
-        setErrores({ general: "No se pudo conectar con Vitalia. Intente de nuevo." });
+        setErrores({ general: "No se pudo conectar. Intente de nuevo." });
       }
     } finally {
       setGuardando(false);

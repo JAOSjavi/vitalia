@@ -46,7 +46,7 @@ export function Ingresar() {
       setFallo(
         error instanceof ErrorDeApi
           ? error.message
-          : "No se pudo conectar con Vitalia. Revise su conexión e intente de nuevo.",
+          : "No se pudo conectar. Revise su conexión e intente de nuevo.",
       );
     }
   });
@@ -57,7 +57,7 @@ export function Ingresar() {
       <header className="ingresar__encabezado">
         <Marca tamano="grande" />
         <div className="ingresar__titulo">
-          <h1>Bienvenido a Vitalia</h1>
+          <h1>Bienvenido</h1>
           <span className="texto-suave">
             {nombre ? `${nombre} · Medicina general` : "Medicina general"}
           </span>

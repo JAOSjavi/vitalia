@@ -50,7 +50,7 @@ export function useCerrarSesion() {
 function SinConexion() {
   return (
     <main className="pantalla-movil">
-      <Nota tono="rojo">No se pudo conectar con Vitalia. Revise su conexión e intente de nuevo.</Nota>
+      <Nota tono="rojo">No se pudo conectar. Revise su conexión e intente de nuevo.</Nota>
     </main>
   );
 }

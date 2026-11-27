@@ -48,7 +48,7 @@ export default function PuestaEnMarcha() {
       navegar("/medico/consultorio", { replace: true });
     } catch (error) {
       if (!(error instanceof ErrorDeApi)) {
-        setFallo("No se pudo conectar con Vitalia. Revise su conexión e intente de nuevo.");
+        setFallo("No se pudo conectar. Revise su conexión e intente de nuevo.");
         return;
       }
       for (const [campo, mensaje] of Object.entries(error.campos)) {
@@ -79,7 +79,7 @@ export default function PuestaEnMarcha() {
       </header>
 
       {!enlace ? (
-        <Nota tono="rojo">Este enlace no está completo. Pida uno nuevo a quien instaló Vitalia.</Nota>
+        <Nota tono="rojo">Este enlace no está completo. Pida uno nuevo a quien instaló el sistema.</Nota>
       ) : (
         <form className="tarjeta-formulario" onSubmit={crear} noValidate>
           <div className="rejilla">

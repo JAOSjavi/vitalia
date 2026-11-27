@@ -4,37 +4,18 @@
   gap: 10px;
 }
 
-.marca__sello {
-  display: flex;
+/* El rombo trae su propio fondo blanco: se lee igual en el tema claro y en el oscuro. */
+.marca__logo {
+  display: block;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  background: var(--acento);
-  color: var(--sobre-acento);
-  font-family: var(--letra-titulo);
-  font-weight: 700;
-}
-
-.marca--pequena .marca__sello {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radio-campo);
-  font-size: 23px;
-}
-
-.marca--grande .marca__sello {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radio-tarjeta);
-  box-shadow: var(--sombra-acento);
-  font-size: 34px;
 }
 
 .marca__nombre {
   font-family: var(--letra-titulo);
-  font-size: 25px;
-  line-height: 26px;
+  font-size: 22px;
+  line-height: 24px;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
 }

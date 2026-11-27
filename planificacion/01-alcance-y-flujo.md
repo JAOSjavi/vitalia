@@ -32,7 +32,8 @@ No es un producto para vender a otros consultorios. Se construye para uno.
 | [E7 Seguridad base](../historias-de-usuario/E7-seguridad-base/README.md) | Permisos por fila y bitácora de auditoría | 2 | 13 |
 | [E8 Tratamientos](../historias-de-usuario/E8-tratamientos/README.md) | El médico registra el tratamiento y el paciente lo consulta en "Mis tratamientos" | 2 | 8 |
 | [E9 Historia clínica del consultorio](../historias-de-usuario/E9-historia-clinica-del-consultorio/README.md) | Datos de identificación, pantalla de atención con el asistente a un lado, registro de la consulta, cierre con firma, consulta de atenciones, copia para el paciente y sugerencias con los documentos | 7 | 32 |
-| **Total** | | **50** | **213** |
+| [E11 Marca y experiencia](../historias-de-usuario/E11-marca-y-experiencia/README.md) | Logo del consultorio en la aplicación y, después, los detalles de interfaz que se elijan | 1 | 3 |
+| **Total** | | **51** | **216** |
 
 ## 4. Fuera del alcance
 
