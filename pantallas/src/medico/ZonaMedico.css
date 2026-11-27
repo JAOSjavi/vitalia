@@ -62,20 +62,6 @@ a.zona-medico__enlace:hover {
   font-weight: 700;
 }
 
-.zona-medico__enlace--pronto {
-  cursor: default;
-}
-
-.zona-medico__texto {
-  flex: 1;
-}
-
-.zona-medico__pronto {
-  font-size: 12.5px;
-  line-height: 18px;
-  font-weight: 600;
-}
-
 .zona-medico__quien {
   display: flex;
   align-items: center;
@@ -179,10 +165,6 @@ a.zona-medico__enlace:hover {
   .zona-medico__enlaces {
     flex-direction: row;
     flex-wrap: wrap;
-  }
-
-  .zona-medico__enlace--pronto {
-    display: none;
   }
 
   .zona-medico__quien {

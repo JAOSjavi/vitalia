@@ -18,6 +18,7 @@ from vitalia.adaptadores.postgres.fotos import FotosPostgres
 from vitalia.adaptadores.postgres.fragmentos import FragmentosPostgres
 from vitalia.adaptadores.postgres.historia import HistoriaPostgres
 from vitalia.adaptadores.postgres.pacientes import PacientesPostgres
+from vitalia.casos_de_uso.puertos import EntradaDeBitacora
 from vitalia.dominio.identidad import Identidad
 from vitalia.dominio.permisos import MatrizDePermisos
 
@@ -51,6 +52,27 @@ class BitacoraPostgres:
                 "detalle": None if detalle is None else json.dumps(detalle),
             },
         )
+
+    async def exportar(
+        self, desde: datetime, hasta: datetime, documento: str | None
+    ) -> list[EntradaDeBitacora]:
+        filas = await self._conexion.execute(
+            text("SELECT * FROM bitacora_para_exportar(:desde, :hasta, :documento)"),
+            {"desde": desde, "hasta": hasta, "documento": documento},
+        )
+        return [
+            EntradaDeBitacora(
+                fecha=f.fecha,
+                rol=f.rol,
+                usuario=f.usuario,
+                paciente=f.paciente,
+                documento_paciente=f.documento_paciente,
+                accion=f.accion,
+                objeto=f.objeto,
+                detalle=json.loads(f.detalle) if isinstance(f.detalle, str) else f.detalle,
+            )
+            for f in filas
+        ]
 
     async def contar(self, accion: str, desde: datetime) -> int:
         total: int = await self._conexion.scalar(

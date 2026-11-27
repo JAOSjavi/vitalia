@@ -18,7 +18,7 @@
 - **CA-1** · Dado que alguien abre una ficha o un documento, hace una consulta al asistente, o crea, mueve o cancela una cita, cuando ocurre, entonces queda un registro con usuario, rol, paciente afectado, acción, fecha y hora.
 - **CA-2** · Dada la bitácora, cuando la aplicación intenta modificar o borrar un registro, entonces la base lo rechaza.
 - **CA-3** · Dado que el registro en la bitácora falla, cuando se ejecuta una operación sobre datos clínicos, entonces la operación no se da por exitosa.
-- **CA-4** · Dado el médico, cuando consulta la bitácora, entonces puede filtrarla por paciente y por fecha.
+- **CA-4** · Dado quien administra el servidor, cuando exporta la bitácora con la orden `exportar-bitacora`, entonces obtiene un archivo JSON de líneas, filtrado por fechas y, si lo pide, por el documento de un paciente. *(Ajustado por D-43: sin pantalla.)*
 
 ## Tareas y actividades
 

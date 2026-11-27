@@ -3,6 +3,8 @@
 Arrancar la API:            uv run uvicorn --factory vitalia.principal:crear
 Enlace de puesta en marcha: uv run python -m vitalia.principal puesta-en-marcha
 Revisar Factus:             uv run python -m vitalia.principal probar-factus
+Bitácora en JSON:           uv run python -m vitalia.principal exportar-bitacora
+                            [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD] [--documento N] [--salida F]
 """
 
 import argparse
@@ -10,6 +12,8 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
+from datetime import date, datetime, timedelta
+from pathlib import Path
 
 from fastapi import FastAPI
 
@@ -35,6 +39,7 @@ from vitalia.casos_de_uso.cobros import Cobros
 from vitalia.casos_de_uso.consultar_disponibilidad import ConsultarDisponibilidad
 from vitalia.casos_de_uso.crear_enlace_de_puesta_en_marcha import CrearEnlaceDePuestaEnMarcha
 from vitalia.casos_de_uso.editar_consultorio import EditarConsultorio
+from vitalia.casos_de_uso.exportar_bitacora import ExportarBitacora
 from vitalia.casos_de_uso.guardar_horario import GuardarHorario
 from vitalia.casos_de_uso.historia_clinica import Atenciones
 from vitalia.casos_de_uso.indexar_documentos import IndexarDocumentos
@@ -62,7 +67,9 @@ from vitalia.casos_de_uso.ver_mi_cuenta import VerMiCuenta
 from vitalia.casos_de_uso.ver_mis_documentos import VerMisDocumentos
 from vitalia.casos_de_uso.ver_texto_de_autorizacion import VerTextoDeAutorizacion
 from vitalia.configuracion import Configuracion, leer
+from vitalia.dominio.cuentas import COLOMBIA
 from vitalia.dominio.facturas import FacturadorNoDisponible
+from vitalia.entrada import bitacora_en_json
 from vitalia.entrada.api import crear_api
 from vitalia.entrada.casos import Ajustes, CasosDeUso
 from vitalia.entrada.lector import leer_en_segundo_plano
@@ -233,16 +240,53 @@ async def probar_factus(configuracion: Configuracion) -> str:
     return f"Factus aceptó las credenciales ({facturador.ambiente}). Rango de facturas: {rango}."
 
 
+async def exportar_bitacora(
+    configuracion: Configuracion,
+    desde: date,
+    hasta: date,
+    documento: str | None,
+    salida: Path,
+) -> int:
+    """Escribe la bitácora en JSON de líneas y dice cuántos registros salieron (D-43)."""
+    motor = crear_motor(configuracion.bd_url, reutilizar=False)
+    try:
+        entradas = await ExportarBitacora(UnidadPostgres(motor)).ejecutar(desde, hasta, documento)
+    finally:
+        await motor.dispose()
+    bitacora_en_json.escribir(entradas, salida)
+    return len(entradas)
+
+
 def main() -> None:
     ordenes = argparse.ArgumentParser(prog="vitalia")
     ordenes.add_argument(
         "orden",
-        choices=["puesta-en-marcha", "probar-factus"],
+        choices=["puesta-en-marcha", "probar-factus", "exportar-bitacora"],
         help="puesta-en-marcha: crea el enlace de un solo uso para la cuenta del médico. "
-        "probar-factus: revisa las credenciales de Factus",
+        "probar-factus: revisa las credenciales de Factus. "
+        "exportar-bitacora: saca la bitácora a un archivo JSON de líneas",
     )
-    if ordenes.parse_args().orden == "probar-factus":
+    hoy = datetime.now(COLOMBIA).date()
+    ordenes.add_argument(
+        "--desde", type=date.fromisoformat, default=hoy - timedelta(days=30), help="AAAA-MM-DD"
+    )
+    ordenes.add_argument("--hasta", type=date.fromisoformat, default=hoy, help="AAAA-MM-DD")
+    ordenes.add_argument("--documento", help="Solo lo de este paciente, por su número")
+    ordenes.add_argument("--salida", type=Path, help="Archivo .jsonl que se escribe")
+    argumentos = ordenes.parse_args()
+    if argumentos.orden == "probar-factus":
         print(asyncio.run(probar_factus(leer())))
+        return
+    if argumentos.orden == "exportar-bitacora":
+        salida = argumentos.salida or Path(
+            f"bitacora-{argumentos.desde.isoformat()}-a-{argumentos.hasta.isoformat()}.jsonl"
+        )
+        total = asyncio.run(
+            exportar_bitacora(
+                leer(), argumentos.desde, argumentos.hasta, argumentos.documento, salida
+            )
+        )
+        print(f"{total} registros de la bitácora en {salida.resolve()}")
         return
     enlace = asyncio.run(crear_enlace_de_puesta_en_marcha(leer()))
     print("Enlace para crear la cuenta del médico. Sirve una sola vez y vence en 24 horas:")

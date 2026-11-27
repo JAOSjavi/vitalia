@@ -24,3 +24,6 @@ Thumbs.db
 # Archivos subidos mientras se programa (servidor/.archivos)
 .archivos/
 *.tsbuildinfo
+
+# Bitácora exportada (D-43): lleva datos de pacientes
+bitacora-*.jsonl

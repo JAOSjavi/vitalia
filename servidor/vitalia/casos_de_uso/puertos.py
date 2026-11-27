@@ -37,6 +37,19 @@ class BaseDeDatos(Protocol):
         ...
 
 
+@dataclass(frozen=True)
+class EntradaDeBitacora:
+    fecha: datetime
+    rol: str | None
+    # Documento de quien actuó, como "CC 52345678"; vacío en lo que hace el sistema.
+    usuario: str | None
+    paciente: str | None
+    documento_paciente: str | None
+    accion: str
+    objeto: str | None
+    detalle: Mapping[str, object] | None
+
+
 class Bitacora(Protocol):
     async def registrar(
         self,
@@ -51,6 +64,12 @@ class Bitacora(Protocol):
 
     async def contar(self, accion: str, desde: datetime) -> int:
         """Cuántas veces el usuario de la sesión hizo esa acción desde ese momento."""
+        ...
+
+    async def exportar(
+        self, desde: datetime, hasta: datetime, documento: str | None
+    ) -> list[EntradaDeBitacora]:
+        """Los registros entre dos momentos, en orden; solo para la identidad sistema (D-43)."""
         ...
 
 

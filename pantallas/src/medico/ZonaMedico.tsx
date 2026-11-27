@@ -8,7 +8,6 @@ import { FOTO_PROPIA } from "../api/perfil";
 import {
   CalendarBlankIcon,
   CalendarCheckIcon,
-  ClipboardTextIcon,
   CreditCardIcon,
   SignOutIcon,
   SlidersHorizontalIcon,
@@ -30,8 +29,8 @@ import { NuevaCita } from "./NuevaCita";
 import { Pacientes } from "./Pacientes";
 
 // Panel del médico, como en el lienzo (Médico · Hoy): menú a la izquierda y, abajo, quién
-// está conectado. Bitácora aparece como "Pronto" hasta que exista (HU-037). Cobro emite la
-// factura electrónica con Factus (D-35).
+// está conectado. Cobro emite la factura electrónica con Factus (D-35). La bitácora no tiene
+// pantalla: se exporta a JSON desde el servidor (D-43).
 export default function ZonaMedico() {
   return (
     <div className="zona-medico">
@@ -58,11 +57,6 @@ export default function ZonaMedico() {
             <SlidersHorizontalIcon aria-hidden="true" />
             Configuración
           </NavLink>
-          <span className="zona-medico__enlace zona-medico__enlace--pronto" aria-disabled="true">
-            <ClipboardTextIcon aria-hidden="true" />
-            <span className="zona-medico__texto">Bitácora</span>
-            <span className="zona-medico__pronto">Pronto</span>
-          </span>
         </nav>
         <QuienEsta />
       </aside>
