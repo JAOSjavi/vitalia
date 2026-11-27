@@ -141,38 +141,6 @@
 }
 
 /* Las iniciales abren el menú con "Salir". */
-.inicio__perfil {
-  position: relative;
-}
-
-.inicio__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: var(--radio-completo);
-  background: var(--acento-suave);
-  color: var(--acento-oscuro);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.inicio__menu {
-  position: absolute;
-  top: 52px;
-  right: 0;
-  z-index: 2;
-  padding: 6px;
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-tarjeta);
-  background: var(--superficie);
-  box-shadow: var(--sombra-flotante);
-}
-
 .inicio__documentos {
   display: flex;
   align-items: center;

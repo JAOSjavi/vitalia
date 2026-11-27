@@ -1,13 +1,21 @@
-"""Lista y búsqueda de pacientes en PostgreSQL (HU-023)."""
+"""Lista, búsqueda y corrección de pacientes en PostgreSQL (HU-023, HU-040)."""
 
+import json
 from typing import cast
 from uuid import UUID
 
 from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from vitalia.casos_de_uso.puertos import DatosDeLaFicha, PacienteEnLista
-from vitalia.dominio.cuentas import Documento, TipoDocumento
+from vitalia.dominio.cuentas import (
+    DatosDelPaciente,
+    Documento,
+    DocumentoDeOtroPaciente,
+    TipoDocumento,
+)
+from vitalia.dominio.errores import NoEncontrado
 
 # Por nombre, sin tildes ni mayúsculas y con cada palabra en cualquier parte ("ana mejia" encuentra
 # a Ana María Mejía), o por el comienzo del documento escrito con puntos o espacios.
@@ -82,4 +90,41 @@ class PacientesPostgres:
             await self._conexion.scalar(
                 text("SELECT EXISTS (SELECT 1 FROM pacientes WHERE id = :id)"), {"id": paciente_id}
             )
+        )
+
+    async def mio(self) -> UUID | None:
+        paciente_id: UUID | None = await self._conexion.scalar(text("SELECT paciente_actual()"))
+        return paciente_id
+
+    async def corregir(
+        self, paciente_id: UUID, datos: DatosDelPaciente
+    ) -> dict[str, list[str | None]]:
+        try:
+            cambios = await self._conexion.scalar(
+                text(
+                    "SELECT corregir_paciente(:paciente, :tipo, :numero, :nombres, "
+                    ":apellidos, :nacimiento, :telefono, :correo)"
+                ),
+                {
+                    "paciente": paciente_id,
+                    "tipo": datos.documento.tipo,
+                    "numero": datos.documento.numero,
+                    "nombres": datos.nombres,
+                    "apellidos": datos.apellidos,
+                    "nacimiento": datos.fecha_nacimiento,
+                    "telefono": datos.telefono,
+                    "correo": datos.correo,
+                },
+            )
+        except DBAPIError as error:
+            mensaje = str(error.orig)
+            if "documento_de_otro:" in mensaje:
+                otro = mensaje.split("documento_de_otro:", 1)[1].split()[0].strip()
+                raise DocumentoDeOtroPaciente(otro or None) from error
+            if "paciente_no_existe" in mensaje:
+                raise NoEncontrado() from error
+            raise
+        return cast(
+            dict[str, list[str | None]],
+            json.loads(cambios) if isinstance(cambios, str) else cambios,
         )

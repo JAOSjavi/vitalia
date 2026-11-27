@@ -1,12 +1,10 @@
 import "./Inicio.css";
 
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { Link } from "react-router";
 
 import { inicioDelPaciente } from "../api/citas";
 import { misDocumentos } from "../api/documentos";
-import { BotonSalir } from "../comunes/BotonSalir";
 import { conMayuscula, cuandoCorto, fechaLarga, hora } from "../comunes/fechas";
 import {
   CalendarBlankIcon,
@@ -27,16 +25,11 @@ function saludo(horaDelDia = new Date().getHours()) {
   return "Buenas noches,";
 }
 
-function iniciales(nombres = "", apellidos = "") {
-  return `${nombres.trim()[0] ?? ""}${(nombres.trim().split(" ")[1] ?? apellidos.trim())[0] ?? ""}`.toUpperCase();
-}
-
 /** P-04, como el tablero "Paciente · Inicio" del lienzo (HU-020, CA-1 y CA-2). */
 export function Inicio() {
   const cuenta = useCuenta();
   const inicio = useQuery({ queryKey: ["inicio"], queryFn: inicioDelPaciente });
   const documentos = useQuery({ queryKey: ["mis-documentos"], queryFn: misDocumentos });
-  const [menu, setMenu] = useState(false);
   const proxima = inicio.data?.proxima;
   const subidos = documentos.data?.documentos ?? [];
   const legibles = subidos.filter((d) => d.estado_lectura === "legible").length;
@@ -47,22 +40,6 @@ export function Inicio() {
         <div>
           <p className="texto-suave inicio__saludo">{saludo()}</p>
           <h1 className="inicio__nombre">{cuenta.data?.nombres}</h1>
-        </div>
-        <div className="inicio__perfil">
-          <button
-            type="button"
-            className="inicio__avatar"
-            aria-label="Mi perfil"
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
-          >
-            {iniciales(cuenta.data?.nombres, cuenta.data?.apellidos)}
-          </button>
-          {menu && (
-            <div className="inicio__menu">
-              <BotonSalir className="zona-paciente__salir" />
-            </div>
-          )}
         </div>
       </header>
 

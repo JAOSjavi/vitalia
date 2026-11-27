@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from conftest import CONTRASENA_DE_PRUEBA, IngresarDoctora, NuevoPaciente
+from conftest import IngresarDoctora, NuevoPaciente
 
 pytestmark = pytest.mark.bd
 
@@ -78,9 +78,7 @@ async def atencion_lista(doctora: httpx.AsyncClient, paciente: str) -> str:
 
 
 async def cerrar(doctora: httpx.AsyncClient, atencion: str) -> httpx.Response:
-    return await doctora.post(
-        f"/api/v1/atenciones/{atencion}/cierre", json={"contrasena": CONTRASENA_DE_PRUEBA}
-    )
+    return await doctora.post(f"/api/v1/atenciones/{atencion}/cierre")
 
 
 async def test_abre_guarda_el_borrador_y_lo_recupera(
@@ -142,19 +140,19 @@ async def test_no_cierra_si_faltan_datos_y_dice_cuales(
     assert "Diagnóstico principal" in detalle["atencion"]
 
 
-async def test_cerrar_pide_la_contrasena_del_medico(
+async def test_cerrar_no_pide_la_contrasena_la_firma_es_la_sesion(
     ingresar_doctora: IngresarDoctora, nuevo_paciente: NuevoPaciente
 ) -> None:
+    """D-40: el cierre se confirma sin contraseña; queda el nombre y el registro del médico."""
     await nuevo_paciente("Juan Sebastián", "Ortiz Bermúdez")
     doctora = await ingresar_doctora()
     atencion = await atencion_lista(doctora, await paciente_id(doctora, "Ortiz Bermúdez"))
 
-    respuesta = await doctora.post(
-        f"/api/v1/atenciones/{atencion}/cierre", json={"contrasena": "otra"}
-    )
+    respuesta = await doctora.post(f"/api/v1/atenciones/{atencion}/cierre")
 
-    assert respuesta.status_code == 422
-    assert respuesta.json()["codigo"] == "contrasena_incorrecta"
+    assert respuesta.status_code == 200, respuesta.text
+    vista = (await doctora.get(f"/api/v1/atenciones/{atencion}")).json()["atencion"]
+    assert vista["estado"] == "cerrada"
 
 
 async def test_cerrada_queda_firmada_no_cambia_y_se_corrige_con_una_nota(

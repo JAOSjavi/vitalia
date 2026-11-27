@@ -27,6 +27,7 @@ import {
   Logout01Icon,
   Mail01Icon,
   Moon02Icon,
+  PencilEdit02Icon,
   Search01Icon,
   SecurityCheckIcon,
   SentIcon,
@@ -98,6 +99,7 @@ export const MagnifyingGlassIcon = icono(Search01Icon, "MagnifyingGlassIcon");
 export const MoonIcon = icono(Moon02Icon, "MoonIcon");
 export const MapPinIcon = icono(Location01Icon, "MapPinIcon");
 export const PaperPlaneRightIcon = icono(SentIcon, "PaperPlaneRightIcon");
+export const PencilSimpleIcon = icono(PencilEdit02Icon, "PencilSimpleIcon");
 export const PhoneIcon = icono(CallIcon, "PhoneIcon");
 export const PlusIcon = icono(Add01Icon, "PlusIcon");
 export const GearIcon = icono(Settings02Icon, "GearIcon");

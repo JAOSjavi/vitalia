@@ -23,7 +23,7 @@ No es un producto para vender a otros consultorios. Se construye para uno.
 
 | Épica | Qué cubre | Historias | Puntos |
 |---|---|---|---|
-| [E1 Cuentas e ingreso](../historias-de-usuario/E1-cuentas-e-ingreso/README.md) | Registro, autorización de datos, ingreso con documento y contraseña, recuperación, cierre de sesión, configuración del consultorio, roles y corrección de datos | 8 | 29 |
+| [E1 Cuentas e ingreso](../historias-de-usuario/E1-cuentas-e-ingreso/README.md) | Registro, autorización de datos, ingreso con documento y contraseña, recuperación, cierre de sesión, configuración del consultorio, roles, corrección de datos, perfil, foto y cambio de contraseña | 11 | 37 |
 | [E2 Calendario de disponibilidad](../historias-de-usuario/E2-calendario-de-disponibilidad/README.md) | Horario semanal, bloqueos, tipos de cita, cálculo de espacios libres | 4 | 19 |
 | [E3 Citas](../historias-de-usuario/E3-citas/README.md) | Crear, consultar, mover y cancelar citas por el paciente y por el médico; asistencia; avisos por correo; inicio del paciente | 9 | 32 |
 | [E4 Panel del médico](../historias-de-usuario/E4-panel-del-medico/README.md) | Agenda del día, calendario, pacientes, ficha del paciente, botón de cobro sin función | 6 | 22 |
@@ -32,7 +32,7 @@ No es un producto para vender a otros consultorios. Se construye para uno.
 | [E7 Seguridad base](../historias-de-usuario/E7-seguridad-base/README.md) | Permisos por fila y bitácora de auditoría | 2 | 13 |
 | [E8 Tratamientos](../historias-de-usuario/E8-tratamientos/README.md) | El médico registra el tratamiento y el paciente lo consulta en "Mis tratamientos" | 2 | 8 |
 | [E9 Historia clínica del consultorio](../historias-de-usuario/E9-historia-clinica-del-consultorio/README.md) | Datos de identificación, pantalla de atención con el asistente a un lado, registro de la consulta, cierre con firma, consulta de atenciones, copia para el paciente y sugerencias con los documentos | 7 | 32 |
-| **Total** | | **47** | **205** |
+| **Total** | | **50** | **213** |
 
 ## 4. Fuera del alcance
 

@@ -22,7 +22,10 @@ from vitalia.dominio.agenda import (
 from vitalia.dominio.asistente import SinFragmentos, TopeDeConsultas
 from vitalia.dominio.cuentas import (
     AutorizacionDesactualizada,
+    ContrasenaActualIncorrecta,
     DatosInvalidos,
+    DemasiadosIntentos,
+    DocumentoDeOtroPaciente,
     DocumentoYaRegistrado,
     EnlaceInvalido,
     MenorDeEdad,
@@ -31,8 +34,9 @@ from vitalia.dominio.cuentas import (
 from vitalia.dominio.documentos import DocumentoRepetido
 from vitalia.dominio.errores import NoEncontrado
 from vitalia.dominio.facturas import CitaNoFacturable, FacturadorNoDisponible, FacturaRechazada
+from vitalia.dominio.fotos import FotoInvalida
 from vitalia.dominio.fragmentos import IANoAutorizada
-from vitalia.dominio.historia_clinica import AtencionCerrada, ContrasenaIncorrecta, FaltanDatos
+from vitalia.dominio.historia_clinica import AtencionCerrada, FaltanDatos
 from vitalia.dominio.ingreso import CredencialesInvalidas, IngresoBloqueado
 from vitalia.dominio.permisos import AccesoDenegado
 from vitalia.entrada.sesion import SinSesion
@@ -114,10 +118,20 @@ _FIJOS: dict[type[Exception], tuple[int, str, str]] = {
         "atencion_cerrada",
         "Esta atención ya está cerrada. Para corregirla, agregue una nota aclaratoria.",
     ),
-    ContrasenaIncorrecta: (
+    ContrasenaActualIncorrecta: (
         422,
         "contrasena_incorrecta",
-        "La contraseña no coincide. La atención sigue abierta.",
+        "Su contraseña actual no coincide. No se cambió nada.",
+    ),
+    DemasiadosIntentos: (
+        429,
+        "demasiados_intentos",
+        "Se equivocó varias veces con la contraseña. Espere una hora e intente de nuevo.",
+    ),
+    FotoInvalida: (
+        422,
+        "foto_invalida",
+        "La foto no se pudo leer. Elija otra en JPG o PNG.",
     ),
     CitaNoFacturable: (
         409,
@@ -244,6 +258,16 @@ def registrar_traducciones(api: FastAPI) -> None:
             {"motivos": error.motivos},
         )
 
+    async def documento_de_otro(_: Request, error: Exception) -> JSONResponse:
+        assert isinstance(error, DocumentoDeOtroPaciente)
+        return respuesta_de_error(
+            409,
+            "documento_de_otro_paciente",
+            "Ese documento ya lo tiene otra cuenta. Revise si es la misma persona.",
+            {"paciente_id": error.paciente_id},
+        )
+
+    api.add_exception_handler(DocumentoDeOtroPaciente, documento_de_otro)
     api.add_exception_handler(FacturaRechazada, factura_rechazada)
     api.add_exception_handler(FaltanDatos, faltan_datos)
     api.add_exception_handler(TopeDeConsultas, tope_de_consultas)

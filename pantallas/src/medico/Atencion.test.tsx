@@ -79,7 +79,6 @@ test("al firmar con datos pendientes dice cuáles faltan y no cierra", async () 
 
   await userEvent.click(await screen.findByRole("button", { name: "Cerrar y firmar" }));
   const ventana = screen.getByRole("dialog");
-  await userEvent.type(within(ventana).getByLabelText("Su contraseña"), "consultorio2026");
   await userEvent.click(within(ventana).getByRole("button", { name: "Cerrar y firmar" }));
 
   expect(await within(ventana).findByText(/Faltan datos para cerrar/)).toBeInTheDocument();

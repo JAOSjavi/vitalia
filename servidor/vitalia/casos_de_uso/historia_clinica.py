@@ -15,7 +15,6 @@ from vitalia.casos_de_uso.autorizar import Autorizador
 from vitalia.casos_de_uso.puertos import (
     AtencionGuardada,
     Cita,
-    Contrasenas,
     NotaAclaratoria,
     Reloj,
     Trabajo,
@@ -29,7 +28,6 @@ from vitalia.dominio.historia_clinica import (
     CAMPOS_DE_LA_ATENCION,
     AtencionCerrada,
     AtencionYaAbierta,
-    ContrasenaIncorrecta,
     FaltanDatos,
     Faltantes,
     Valor,
@@ -68,12 +66,10 @@ class Atenciones:
         self,
         unidad: UnidadDeTrabajo,
         autorizador: Autorizador,
-        contrasenas: Contrasenas,
         reloj: Reloj,
     ) -> None:
         self._unidad = unidad
         self._autorizador = autorizador
-        self._contrasenas = contrasenas
         self._reloj = reloj
 
     async def abrir(
@@ -171,8 +167,8 @@ class Atenciones:
                 detalle={"campos": list(datos)},
             )
 
-    async def cerrar(self, identidad: Identidad, atencion_id: UUID, contrasena: str) -> datetime:
-        """Revisa la contraseña, la identificación y la consulta, en ese orden (diseno/03-api.md).
+    async def cerrar(self, identidad: Identidad, atencion_id: UUID) -> datetime:
+        """Revisa la identificación y la consulta; la firma es la sesión del médico (D-40).
 
         Si falta algo no cierra y dice qué. Al cerrar, la cita queda como atendida aunque no haya
         llegado su hora, y se puede cobrar (D-35). Si la atención se abrió desde la ficha, sin
@@ -181,15 +177,9 @@ class Atenciones:
         """
         await self._autorizador.exigir(identidad, "atenciones.registrar")
         assert identidad.usuario_id is not None
-        async with self._unidad.abrir(identidad) as trabajo:
-            firma, hash_contrasena = await trabajo.historia.firma_del_medico()
-        if not await self._contrasenas.verificar(contrasena, hash_contrasena):
-            async with self._unidad.abrir(identidad) as trabajo:
-                await trabajo.bitacora.registrar("firma_rechazada", objeto=str(atencion_id))
-            raise ContrasenaIncorrecta()
-
         fin = self._reloj.ahora()
         async with self._unidad.abrir(identidad) as trabajo:
+            firma = await trabajo.historia.firma_del_medico()
             atencion = await self._atencion(trabajo, atencion_id)
             if atencion.estado == "cerrada":
                 raise AtencionCerrada()
@@ -239,7 +229,7 @@ class Atenciones:
             atencion = await self._atencion(trabajo, atencion_id)
             if atencion.estado != "cerrada":
                 raise DatosInvalidos({"texto": "Mientras está abierta, corríjala directamente"})
-            firma, _ = await trabajo.historia.firma_del_medico()
+            firma = await trabajo.historia.firma_del_medico()
             await trabajo.historia.agregar_nota(atencion_id, identidad.usuario_id, texto, firma)
             await trabajo.bitacora.registrar(
                 "nota_aclaratoria", paciente_id=atencion.paciente_id, objeto=str(atencion_id)

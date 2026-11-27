@@ -193,7 +193,8 @@
   font-weight: 400;
 }
 
-.hoy__avatar {
+/* Dos clases: le gana al tamaño mediano de la pieza Avatar. */
+.avatar.hoy__avatar {
   display: flex;
   flex: none;
   align-items: center;
@@ -207,7 +208,7 @@
   font-weight: 700;
 }
 
-.hoy__cita--sigue .hoy__avatar {
+.hoy__cita--sigue .avatar.hoy__avatar {
   background: var(--acento);
   color: var(--sobre-acento);
 }

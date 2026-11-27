@@ -14,6 +14,7 @@ from vitalia.adaptadores.postgres.consultorios import ConsultoriosPostgres
 from vitalia.adaptadores.postgres.cuentas import CuentasPostgres
 from vitalia.adaptadores.postgres.documentos import DocumentosPostgres
 from vitalia.adaptadores.postgres.facturas import FacturasPostgres
+from vitalia.adaptadores.postgres.fotos import FotosPostgres
 from vitalia.adaptadores.postgres.fragmentos import FragmentosPostgres
 from vitalia.adaptadores.postgres.historia import HistoriaPostgres
 from vitalia.adaptadores.postgres.pacientes import PacientesPostgres
@@ -77,6 +78,7 @@ class TrabajoPostgres:
         self.bitacora = BitacoraPostgres(conexion, identidad)
         self.permisos = PermisosPostgres(conexion)
         self.cuentas = CuentasPostgres(conexion)
+        self.fotos = FotosPostgres(conexion)
         self.consultorios = ConsultoriosPostgres(conexion)
         self.agenda = AgendaPostgres(conexion)
         self.pacientes = PacientesPostgres(conexion)

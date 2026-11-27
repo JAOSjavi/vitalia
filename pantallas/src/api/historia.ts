@@ -117,8 +117,9 @@ export function guardarBorrador(
   });
 }
 
-export function cerrarAtencion(atencion: string, contrasena: string) {
-  return enviar<{ fin: string }>(`/api/v1/atenciones/${atencion}/cierre`, "POST", { contrasena });
+/** La firma es la sesión del médico con su nombre y su registro: no pide contraseña (D-40). */
+export function cerrarAtencion(atencion: string) {
+  return enviar<{ fin: string }>(`/api/v1/atenciones/${atencion}/cierre`, "POST");
 }
 
 export function agregarNota(atencion: string, texto: string) {

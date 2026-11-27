@@ -26,7 +26,6 @@ import {
 import { hora } from "../comunes/fechas";
 import { CaretRightIcon, LockKeyIcon, PlusIcon, TrashIcon } from "../comunes/iconos";
 import { Boton } from "../comunes/piezas/Boton";
-import { EntradaDeContrasena } from "../comunes/piezas/Campo";
 import { Estado } from "../comunes/piezas/Estado";
 import { Hoja } from "../comunes/piezas/Hoja";
 import { Nota } from "../comunes/piezas/Nota";
@@ -1339,15 +1338,13 @@ function Identificacion({
 
 function CerrarYFirmar({ consulta, alCerrar }: { consulta: AtencionParaEscribir; alCerrar: () => void }) {
   const cliente = useQueryClient();
-  const [contrasena, setContrasena] = useState("");
   const [faltan, setFaltan] = useState<Faltantes | null>(null);
   const [error, setError] = useState("");
-  const id = useId();
   const cerrar = useMutation({
     mutationFn: async () => {
       // Lo que estaba escribiendo se guarda antes de firmar.
       (document.activeElement as HTMLElement | null)?.blur();
-      return cerrarAtencion(consulta.atencion.id, contrasena);
+      return cerrarAtencion(consulta.atencion.id);
     },
     onSuccess: async () => {
       await cliente.invalidateQueries({ queryKey: ["atencion", consulta.atencion.id] });
@@ -1370,7 +1367,7 @@ function CerrarYFirmar({ consulta, alCerrar }: { consulta: AtencionParaEscribir;
     <Hoja titulo="Cerrar y firmar la atención" icono={<LockKeyIcon />} alCerrar={alCerrar}>
       <p className="atencion__ayuda">
         Al cerrar, la atención queda firmada con su nombre, su registro, la fecha y la hora, y ya no
-        se puede cambiar. Confirme con su contraseña.
+        se puede cambiar. Si hay que corregir algo después, se agrega una nota aclaratoria.
       </p>
       {faltan && (
         <Nota tono="rojo">
@@ -1395,21 +1392,11 @@ function CerrarYFirmar({ consulta, alCerrar }: { consulta: AtencionParaEscribir;
           cerrar.mutate();
         }}
       >
-        <label htmlFor={id} className="atencion__etiqueta">
-          Su contraseña
-        </label>
-        <EntradaDeContrasena
-          id={id}
-          autoComplete="current-password"
-          value={contrasena}
-          onChange={(e) => setContrasena(e.target.value)}
-          icono={<LockKeyIcon />}
-        />
         <div className="atencion__acciones-hoja">
           <Boton clase="neutro" onClick={alCerrar}>
             Seguir escribiendo
           </Boton>
-          <Boton type="submit" disabled={!contrasena || cerrar.isPending}>
+          <Boton type="submit" disabled={cerrar.isPending}>
             Cerrar y firmar
           </Boton>
         </div>

@@ -9,7 +9,13 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from vitalia.adaptadores.postgres.errores import traducir_errores
-from vitalia.casos_de_uso.puertos import Credencial, Cuenta, PuntoDelTexto, TextoDeAutorizacion
+from vitalia.casos_de_uso.puertos import (
+    Credencial,
+    Cuenta,
+    DatosDelPerfil,
+    PuntoDelTexto,
+    TextoDeAutorizacion,
+)
 from vitalia.dominio.cuentas import DatosDelMedico, DatosDelPaciente, Documento, TipoDocumento
 from vitalia.dominio.identidad import Identidad, Rol
 from vitalia.dominio.ingreso import INACTIVIDAD_MAXIMA, RENOVAR_ACTIVIDAD_CADA, Intentos
@@ -197,4 +203,45 @@ class CuentasPostgres:
             nombres=fila.nombres,
             apellidos=fila.apellidos,
             correo=fila.correo,
+        )
+
+    async def datos_del_perfil(self, usuario_id: UUID) -> DatosDelPerfil:
+        fila = (
+            await self._conexion.execute(
+                text(
+                    "SELECT p.telefono, p.fecha_nacimiento, m.registro_profesional "
+                    "FROM usuarios u "
+                    "LEFT JOIN pacientes p ON p.usuario_id = u.id "
+                    "LEFT JOIN medicos m ON m.usuario_id = u.id "
+                    "WHERE u.id = :id"
+                ),
+                {"id": usuario_id},
+            )
+        ).one()
+        return DatosDelPerfil(
+            telefono=fila.telefono,
+            fecha_nacimiento=fila.fecha_nacimiento,
+            registro_profesional=fila.registro_profesional,
+        )
+
+    async def hash_propio(self) -> str | None:
+        resultado: str | None = await self._conexion.scalar(text("SELECT hash_propio()"))
+        return resultado
+
+    async def fallos_de_contrasena_recientes(self) -> int:
+        total: int = await self._conexion.scalar(text("SELECT fallos_de_contrasena_recientes()"))
+        return total
+
+    async def cambiar_mi_contrasena(
+        self, hash_contrasena: str, huella_de_esta_sesion: str, ahora: datetime
+    ) -> None:
+        await self._conexion.execute(
+            text("SELECT cambiar_mi_contrasena(:hash, :huella, :ahora)"),
+            {"hash": hash_contrasena, "huella": huella_de_esta_sesion, "ahora": ahora},
+        )
+
+    async def cambiar_mi_contacto(self, telefono: str | None, correo: str) -> None:
+        await self._conexion.execute(
+            text("SELECT cambiar_mi_contacto(:telefono, :correo)"),
+            {"telefono": telefono, "correo": correo},
         )

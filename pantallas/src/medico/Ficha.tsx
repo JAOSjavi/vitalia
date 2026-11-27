@@ -12,6 +12,7 @@ import {
   type Documento,
 } from "../api/documentos";
 import { historiaDelPaciente, type Atencion } from "../api/historia";
+import { fotoDelPaciente } from "../api/perfil";
 import { ESTADOS_DE_CITA, ESTADOS_DE_LECTURA } from "../comunes/estados";
 import { cuandoCorto, diaCorto, diaIso, hora } from "../comunes/fechas";
 import {
@@ -21,13 +22,16 @@ import {
   ClipboardTextIcon,
   EyeIcon,
   FileTextIcon,
+  PencilSimpleIcon,
   PhoneIcon,
 } from "../comunes/iconos";
+import { Avatar } from "../comunes/piezas/Avatar";
 import { Estado } from "../comunes/piezas/Estado";
 import { Nota } from "../comunes/piezas/Nota";
 import { resumenDeAtencion, useFormulario, VistaDeAtencion } from "../comunes/VistaDeAtencion";
 import { Asistente } from "./Asistente";
 import { BotonAtender } from "./Atender";
+import { CorregirDatos } from "./CorregirDatos";
 
 export function edad(nacimiento: string, hoy = new Date()) {
   const [anio, mes, dia] = nacimiento.split("-").map(Number);
@@ -59,6 +63,7 @@ export function Ficha() {
     queryKey: ["ficha", paciente],
     queryFn: () => fichaDelPaciente(paciente),
   });
+  const [corrigiendo, setCorrigiendo] = useState(false);
 
   if (ficha.isError) {
     const noExiste = ficha.error instanceof ErrorDeApi && ficha.error.estado === 404;
@@ -89,9 +94,7 @@ export function Ficha() {
       </nav>
 
       <header className="ficha__encabezado">
-        <span className="ficha__avatar" aria-hidden="true">
-          {iniciales(datos.nombres, datos.apellidos)}
-        </span>
+        <Avatar ruta={fotoDelPaciente(datos.id)} nombre={nombre} className="ficha__avatar" />
         <div className="ficha__identidad">
           <h1>{nombre}</h1>
           <div className="ficha__datos">
@@ -119,8 +122,13 @@ export function Ficha() {
             <CalendarPlusIcon aria-hidden="true" />
             Agendar cita
           </Link>
+          <button type="button" className="ficha__agendar" onClick={() => setCorrigiendo(true)}>
+            <PencilSimpleIcon aria-hidden="true" />
+            Corregir datos
+          </button>
         </div>
       </header>
+      {corrigiendo && <CorregirDatos paciente={datos} alCerrar={() => setCorrigiendo(false)} />}
 
       <div className="ficha__columnas">
         <div className="ficha__izquierda">

@@ -187,23 +187,22 @@ class HistoriaPostgres:
         )
         return [(f.codigo, f.nombre) for f in filas]
 
-    async def firma_del_medico(self) -> tuple[Firma, str | None]:
+    async def firma_del_medico(self) -> Firma:
         fila = (
             await self._conexion.execute(
                 text(
                     "SELECT m.nombres, m.apellidos, m.registro_profesional, u.tipo_documento, "
-                    "u.numero_documento, hash_del_medico_actual() AS hash "
+                    "u.numero_documento "
                     "FROM medicos m JOIN usuarios u ON u.id = m.usuario_id "
                     "WHERE m.usuario_id = usuario_actual()"
                 )
             )
         ).one()
-        firma = Firma(
+        return Firma(
             nombre=f"{fila.nombres} {fila.apellidos}".strip(),
             registro=fila.registro_profesional,
             documento=f"{fila.tipo_documento} {fila.numero_documento}",
         )
-        return firma, fila.hash
 
 
 def _lista(dato: Any) -> list[dict[str, Any]]:

@@ -15,6 +15,7 @@ from vitalia.entrada import (
     rutas_documentos,
     rutas_facturas,
     rutas_historia,
+    rutas_perfil,
 )
 from vitalia.entrada.casos import Ajustes, CasosDeUso
 from vitalia.entrada.errores import registrar_traducciones, respuesta_de_error
@@ -44,6 +45,7 @@ def crear_api(
     api.include_router(rutas_asistente.rutas)
     api.include_router(rutas_historia.rutas)
     api.include_router(rutas_facturas.rutas)
+    api.include_router(rutas_perfil.rutas)
 
     @api.middleware("http")
     async def reglas_comunes(

@@ -15,7 +15,7 @@
 
 ## Criterios de aceptación
 
-- **CA-1** · Dado que todos los campos obligatorios están llenos, cuando cierro la atención y confirmo con mi contraseña, entonces queda con mi nombre, mi registro profesional, la fecha y la hora de cierre.
+- **CA-1** · Dado que todos los campos obligatorios están llenos, cuando cierro la atención y confirmo el cierre, entonces queda con mi nombre, mi registro profesional, la fecha y la hora de cierre. *(Ajustado por D-40: ya no pide la contraseña.)*
 - **CA-2** · Dado que falta un campo obligatorio de la consulta o de la identificación del paciente, cuando intento cerrar, entonces el sistema no cierra y me dice qué falta.
 - **CA-3** · Dada una atención cerrada, cuando alguien intenta modificarla o borrarla, entonces la base de datos lo rechaza.
 - **CA-4** · Dada una atención cerrada que tiene un error, cuando agrego una nota aclaratoria, entonces queda debajo del registro original con mi nombre, la fecha y la hora, y el original no cambia.
@@ -29,7 +29,7 @@
 
 - Validación de campos obligatorios
 - Sello con autor, registro profesional, fecha y hora
-- Confirmación con la contraseña del médico
+- Confirmación del cierre en un paso aparte
 
 ### T-044.2 Registro que no cambia
 
@@ -46,7 +46,7 @@
 
 ## Nota de alcance
 
-La Resolución 1995 de 1999 pide que lo guardado no se pueda modificar y que el autor quede identificado por un medio que reemplace la firma (art. 18). Aquí ese medio es la sesión del médico confirmada con su contraseña (supuesto S-19). Si hace falta firma digital certificada es la pregunta 7 para el abogado.
+La Resolución 1995 de 1999 pide que lo guardado no se pueda modificar y que el autor quede identificado por un medio que reemplace la firma (art. 18). Aquí ese medio es la sesión del médico más su nombre y su registro profesional (supuesto S-19); desde D-40 el cierre ya no pide la contraseña. Si hace falta firma digital certificada es la pregunta 7 para el abogado.
 
 ## Relación con otras historias
 

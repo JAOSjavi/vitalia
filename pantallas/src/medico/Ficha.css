@@ -46,7 +46,7 @@
   box-shadow: var(--sombra-2);
 }
 
-.ficha__avatar {
+.avatar.ficha__avatar {
   display: flex;
   flex: none;
   align-items: center;
@@ -321,5 +321,57 @@
 @media (max-width: 820px) {
   .ficha {
     padding: 24px 16px;
+  }
+}
+
+/* Corregir los datos del paciente (HU-040, CA-3): dos columnas en computador. */
+.ficha__ayuda-hoja {
+  margin: 0 0 12px;
+  color: var(--tinta-suave);
+  font-size: var(--tamano-secundario);
+  line-height: 20px;
+}
+
+.ficha__correccion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.ficha__lista {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--linea-campo);
+  border-radius: var(--radio-campo);
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.ficha__lista:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 1px;
+}
+
+.ficha__correccion-final {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ficha__correccion-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .ficha__correccion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ficha__correccion-final {
+    grid-column: 1 / -1;
   }
 }

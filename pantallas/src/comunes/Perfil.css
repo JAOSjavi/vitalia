@@ -1,0 +1,241 @@
+/* Perfil (HU-048): una columna de grupos con el mismo título que la apariencia. */
+.perfil {
+  display: flex;
+  flex-direction: column;
+}
+
+.perfil__encabezado h1 {
+  font-size: var(--tamano-titulo-pantalla);
+  line-height: 1.05;
+}
+
+.perfil__ayuda {
+  font-size: var(--tamano-secundario);
+  line-height: 20px;
+}
+
+.perfil__foto {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.perfil__foto-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.perfil__foto-texto .texto-suave {
+  font-size: var(--tamano-secundario);
+  line-height: 20px;
+}
+
+.perfil__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.perfil__acciones--final {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* El enlace con forma de botón que abre el selector de archivos. */
+.perfil__elegir {
+  cursor: pointer;
+}
+
+.perfil__elegir:has(+ input:focus-visible) {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.perfil__datos {
+  display: grid;
+  gap: 0;
+  margin: 6px 0 0;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-tarjeta);
+  background: var(--superficie);
+}
+
+.perfil__dato {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.perfil__dato + .perfil__dato {
+  border-top: 1px solid var(--linea-suave);
+}
+
+.perfil__dato dt {
+  font-size: var(--tamano-secundario);
+}
+
+.perfil__dato dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.perfil__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.perfil__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.perfil__lista {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--linea-campo);
+  border-radius: var(--radio-campo);
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.perfil__lista:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 1px;
+}
+
+/* Reglas de la contraseña: un punto que se pone verde cuando se cumplen (HU-050, CA-2). */
+.perfil__reglas {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tinta-suave);
+  font-size: var(--tamano-secundario);
+}
+
+.perfil__reglas li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.perfil__regla--cumple {
+  color: var(--tinta);
+}
+
+.perfil__punto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radio-completo);
+}
+
+.perfil__punto--verde {
+  background: var(--punto-verde);
+}
+
+.perfil__punto--gris {
+  background: var(--punto-gris);
+}
+
+.perfil__listo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--tamano-secundario);
+  font-weight: 600;
+}
+
+.perfil__salida {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linea);
+}
+
+.perfil__salir {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radio-boton);
+  background: none;
+  color: var(--tinta-suave);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.perfil__salir:hover {
+  background: var(--acento-suave);
+  color: var(--acento-oscuro);
+}
+
+/* Ajustar la foto: el cuadro se ve como quedará, en círculo. */
+.recorte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.recorte__lienzo {
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  border-radius: var(--radio-completo);
+  background: var(--superficie-2);
+  cursor: grab;
+  touch-action: none;
+}
+
+.recorte__lienzo:active {
+  cursor: grabbing;
+}
+
+.recorte__zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(280px, 100%);
+  font-size: var(--tamano-secundario);
+  font-weight: 600;
+}
+
+.recorte__zoom input {
+  flex: 1;
+  accent-color: var(--acento-texto);
+}
+
+.recorte__ayuda {
+  margin: 0;
+  font-size: var(--tamano-secundario);
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  .perfil__rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .perfil__rejilla-entera {
+    grid-column: 1 / -1;
+  }
+}

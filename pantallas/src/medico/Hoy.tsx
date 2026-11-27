@@ -16,6 +16,7 @@ import {
   type Bloqueo,
   type QuienSigue,
 } from "../api/citas";
+import { fotoDelPaciente } from "../api/perfil";
 import { ESTADOS_DE_CITA } from "../comunes/estados";
 import { conMayuscula, diaIso, fechaLarga, hora } from "../comunes/fechas";
 import {
@@ -30,13 +31,13 @@ import {
   UserMinusIcon,
   XIcon,
 } from "../comunes/iconos";
+import { Avatar } from "../comunes/piezas/Avatar";
 import { Boton } from "../comunes/piezas/Boton";
 import { Campo, Entrada } from "../comunes/piezas/Campo";
 import { Estado } from "../comunes/piezas/Estado";
 import { Nota } from "../comunes/piezas/Nota";
 import { BotonAtender } from "./Atender";
 import { tramoDelDia } from "./Bloqueos";
-import { iniciales } from "./ZonaMedico";
 
 const PENDIENTES: Record<Pendiente, { texto: string; a: string }> = {
   horario: { texto: "el horario de atención", a: "/medico/configuracion" },
@@ -308,9 +309,11 @@ function FilaDeCita({ cita, sigue }: { cita: Cita; sigue: boolean }) {
           <span>{hora(cita.inicio)}</span>
           <span className="hoy__duracion">{cita.duracion_minutos} min</span>
         </div>
-        <span className="hoy__avatar" aria-hidden="true">
-          {iniciales(cita.paciente)}
-        </span>
+        <Avatar
+          ruta={fotoDelPaciente(cita.paciente_id)}
+          nombre={cita.paciente}
+          className="hoy__avatar"
+        />
         <div className="hoy__paciente">
           <Link to={`/medico/pacientes/${cita.paciente_id}`} className="hoy__nombre">
             {cita.paciente}

@@ -2,16 +2,18 @@ import "./ZonaPaciente.css";
 
 import { NavLink, Navigate, Route, Routes, useLocation } from "react-router";
 
-import { Ajustes } from "../comunes/Ajustes";
+import { FOTO_PROPIA } from "../api/perfil";
 import {
   CalendarBlankIcon,
   ClipboardTextIcon,
   CreditCardIcon,
   FileTextIcon,
-  GearIcon,
   HouseIcon,
 } from "../comunes/iconos";
+import { Perfil } from "../comunes/Perfil";
+import { Avatar } from "../comunes/piezas/Avatar";
 import { Marca } from "../comunes/piezas/Marca";
+import { useCuenta } from "../comunes/sesion";
 import { Agendar } from "./Agendar";
 import { Inicio } from "./Inicio";
 import { MiHistoria } from "./MiHistoria";
@@ -23,6 +25,8 @@ import { MisFacturas } from "./MisFacturas";
 export default function ZonaPaciente() {
   // Mientras agenda o mueve una cita, la barra de abajo cede su lugar a la elección.
   const enUnFlujo = /\/(agendar|mover)$/.test(useLocation().pathname);
+  const cuenta = useCuenta().data;
+  const nombre = cuenta ? `${cuenta.nombres} ${cuenta.apellidos}` : "";
   return (
     <div className="zona-paciente">
       <Routes>
@@ -35,7 +39,8 @@ export default function ZonaPaciente() {
         <Route path="historia/:atencion" element={<MiHistoria />} />
         <Route path="facturas" element={<MisFacturas />} />
         <Route path="facturas/:cita" element={<MisFacturas />} />
-        <Route path="ajustes" element={<Ajustes />} />
+        <Route path="perfil" element={<Perfil />} />
+        <Route path="ajustes" element={<Navigate to="/paciente/perfil" replace />} />
         <Route path="*" element={<Navigate to="/paciente" replace />} />
       </Routes>
       {!enUnFlujo && (
@@ -73,11 +78,23 @@ export default function ZonaPaciente() {
             </span>
             Facturas
           </NavLink>
-          <NavLink to="/paciente/ajustes" className="zona-paciente__seccion">
+          {/* En el celular el perfil es la última sección, con la foto (HU-048, CA-2). */}
+          <NavLink
+            to="/paciente/perfil"
+            className="zona-paciente__seccion zona-paciente__seccion--perfil"
+          >
             <span className="zona-paciente__icono-seccion">
-              <GearIcon aria-hidden="true" />
+              <Avatar ruta={FOTO_PROPIA} nombre={nombre} tamano="pequeno" />
             </span>
-            Ajustes
+            Perfil
+          </NavLink>
+          {/* En computador va abajo en el menú, con el nombre (HU-048, CA-1). */}
+          <NavLink to="/paciente/perfil" className="zona-paciente__quien">
+            <Avatar ruta={FOTO_PROPIA} nombre={nombre} />
+            <span className="zona-paciente__quien-datos">
+              <span className="zona-paciente__quien-nombre">{nombre}</span>
+              <span className="zona-paciente__quien-detalle">Mi perfil</span>
+            </span>
           </NavLink>
         </nav>
       )}

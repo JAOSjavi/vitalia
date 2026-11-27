@@ -122,10 +122,6 @@ class Guardado(BaseModel):
     guardada_en: datetime
 
 
-class Cierre(BaseModel):
-    contrasena: str = Field(min_length=1, max_length=200)
-
-
 class Cerrada(BaseModel):
     fin: datetime
 
@@ -277,10 +273,9 @@ async def sugerir_campos(
 
 
 @rutas.post("/atenciones/{atencion_id}/cierre")
-async def cerrar_atencion(
-    atencion_id: UUID, datos: Cierre, identidad: Sesion, request: Request
-) -> Cerrada:
-    fin = await casos(request).atenciones.cerrar(identidad, atencion_id, datos.contrasena)
+async def cerrar_atencion(atencion_id: UUID, identidad: Sesion, request: Request) -> Cerrada:
+    """La firma es la sesión del médico con su nombre y registro; no pide contraseña (D-40)."""
+    fin = await casos(request).atenciones.cerrar(identidad, atencion_id)
     return Cerrada(fin=fin)
 
 

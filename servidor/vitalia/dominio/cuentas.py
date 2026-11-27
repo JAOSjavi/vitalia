@@ -42,6 +42,26 @@ class EnlaceInvalido(Exception):
     """El enlace no existe, ya se usó o venció."""
 
 
+class ContrasenaActualIncorrecta(Exception):
+    """La contraseña que confirma un cambio de la cuenta no coincide (HU-040, HU-050)."""
+
+
+class DemasiadosIntentos(Exception):
+    """Se equivocó demasiadas veces con la contraseña en la última hora."""
+
+
+class DocumentoDeOtroPaciente(Exception):
+    """El médico quiso darle a un paciente el documento que ya tiene otro (HU-040, CA-4)."""
+
+    def __init__(self, paciente_id: str | None) -> None:
+        super().__init__("El documento ya es de otra cuenta")
+        self.paciente_id = paciente_id
+
+
+# Fallos de contraseña permitidos en una hora al confirmar cambios de la cuenta.
+FALLOS_POR_HORA = 5
+
+
 @dataclass(frozen=True)
 class Documento:
     tipo: TipoDocumento
@@ -99,12 +119,46 @@ def edad(fecha_nacimiento: date, hoy: date) -> int:
 
 def revisar_paciente(datos: DatosDelPaciente, contrasena: str, hoy: date) -> DatosDelPaciente:
     """Normaliza y revisa el registro. Lanza DatosInvalidos o MenorDeEdad."""
+    return _revisar_datos_del_paciente(datos, hoy, contrasena)
+
+
+def revisar_correccion(datos: DatosDelPaciente, hoy: date) -> DatosDelPaciente:
+    """Lo que el médico corrige de un paciente: las mismas reglas del registro (HU-040, CA-3)."""
+    return _revisar_datos_del_paciente(datos, hoy, None)
+
+
+def revisar_contacto(telefono: str | None, correo: str) -> tuple[str | None, str]:
+    """El teléfono y el correo que cambia el propio usuario (HU-040, CA-1).
+
+    Sin teléfono es el médico, que no lo tiene en su cuenta. Lanza DatosInvalidos.
+    """
+    telefono = None if telefono is None else _telefono_limpio(telefono)
+    correo = correo.strip().lower()
+    campos: dict[str, str] = {}
+    if telefono is not None and not re.fullmatch(r"\+?\d{7,15}", telefono):
+        campos["telefono"] = "Escriba un teléfono de 7 a 15 números"
+    if not _correo_valido(correo):
+        campos["correo"] = "Escriba un correo válido"
+    if campos:
+        raise DatosInvalidos(campos)
+    return telefono, correo
+
+
+def revisar_contrasena_nueva(nueva: str, documento: Documento) -> None:
+    """Las mismas reglas del registro (HU-050, CA-2). Lanza DatosInvalidos."""
+    if faltas := faltas_de_la_contrasena(nueva, documento):
+        raise DatosInvalidos({"nueva": ". ".join(faltas)})
+
+
+def _revisar_datos_del_paciente(
+    datos: DatosDelPaciente, hoy: date, contrasena: str | None
+) -> DatosDelPaciente:
     datos = replace(
         datos,
         documento=normalizar_documento(datos.documento),
         nombres=datos.nombres.strip(),
         apellidos=datos.apellidos.strip(),
-        telefono=re.sub(r"[\s\-()]", "", datos.telefono),
+        telefono=_telefono_limpio(datos.telefono),
         correo=datos.correo.strip().lower(),
     )
     campos = _faltas_comunes(datos.documento, datos.nombres, datos.apellidos, datos.correo)
@@ -112,13 +166,21 @@ def revisar_paciente(datos: DatosDelPaciente, contrasena: str, hoy: date) -> Dat
         campos["telefono"] = "Escriba un teléfono de 7 a 15 números"
     if datos.fecha_nacimiento > hoy:
         campos["fecha_nacimiento"] = "La fecha de nacimiento no puede ser futura"
-    if faltas := faltas_de_la_contrasena(contrasena, datos.documento):
+    if contrasena is not None and (faltas := faltas_de_la_contrasena(contrasena, datos.documento)):
         campos["contrasena"] = ". ".join(faltas)
     if campos:
         raise DatosInvalidos(campos)
     if edad(datos.fecha_nacimiento, hoy) < EDAD_MINIMA:
         raise MenorDeEdad()
     return datos
+
+
+def _telefono_limpio(telefono: str) -> str:
+    return re.sub(r"[\s\-()]", "", telefono)
+
+
+def _correo_valido(correo: str) -> bool:
+    return re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo) is not None
 
 
 def revisar_medico(datos: DatosDelMedico, contrasena: str) -> DatosDelMedico:
@@ -147,6 +209,6 @@ def _faltas_comunes(
         campos["nombres"] = "Escriba sus nombres"
     if not apellidos:
         campos["apellidos"] = "Escriba sus apellidos"
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo):
+    if not _correo_valido(correo):
         campos["correo"] = "Escriba un correo válido"
     return campos

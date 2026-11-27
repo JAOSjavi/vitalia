@@ -14,6 +14,7 @@ Cada historia declara de cuáles **depende** (no puede construirse antes) y a cu
 | 6. Asistente | Autorización, aislamiento, preguntas y resumen | HU-032, HU-033, HU-034, HU-035 |
 | 7. Tratamientos | Registro por el médico y consulta del paciente | HU-038, HU-039 |
 | 8. Historia clínica | Identificación, pantalla de atención, consulta, cierre, historial y copia | HU-041, HU-042, HU-043, HU-044, HU-045, HU-046, HU-047 |
+| 9. Perfil | Perfil en el menú, foto y cambio de contraseña ([bloque 4](../planificacion/06-bloque-4.md)) | HU-048, HU-049, HU-050 |
 
 Las etapas 4 y 5 pueden avanzar en paralelo: los documentos solo necesitan el ingreso y el almacenamiento. La etapa 7 solo necesita la ficha del paciente, así que puede adelantarse a la 5 y la 6. La etapa 8 necesita la ficha, la agenda del día y el tratamiento; la pantalla de atención funciona sin el asistente, así que tampoco tiene que esperar a la 5 y la 6.
 
@@ -82,6 +83,9 @@ Las etapas 4 y 5 pueden avanzar en paralelo: los documentos solo necesitan el in
 | **HU-045** Consultar la historia clínica de un paciente | E9 | HU-044 | — |
 | **HU-046** Copia de la historia clínica para el paciente | E9 | HU-044 | — |
 | **HU-047** Sugerencias para la historia con los documentos del paciente | E9 | HU-034, HU-043 | — |
+| **HU-048** Mi perfil | E1 | HU-004 | HU-049, HU-050 |
+| **HU-049** Foto de perfil | E1 | HU-027, HU-048 | — |
+| **HU-050** Cambiar la contraseña | E1 | HU-048 | — |
 
 ## Cadenas críticas
 

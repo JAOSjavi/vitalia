@@ -97,6 +97,15 @@ class Cuenta:
     correo: str | None
 
 
+@dataclass(frozen=True)
+class DatosDelPerfil:
+    """Lo del perfil que no está en la cuenta: del paciente o del médico."""
+
+    telefono: str | None
+    fecha_nacimiento: date | None
+    registro_profesional: str | None
+
+
 class Cuentas(Protocol):
     """Lo de las cuentas. Lo que ocurre sin sesión pasa por funciones de la base."""
 
@@ -144,6 +153,24 @@ class Cuentas(Protocol):
         ...
 
     async def cuenta(self, usuario_id: UUID) -> Cuenta: ...
+
+    async def datos_del_perfil(self, usuario_id: UUID) -> DatosDelPerfil: ...
+
+    async def hash_propio(self) -> str | None:
+        """El resumen de la contraseña de quien pregunta; nunca el de otro."""
+        ...
+
+    async def fallos_de_contrasena_recientes(self) -> int:
+        """Cuántas veces se equivocó quien pregunta en la última hora, al confirmar cambios."""
+        ...
+
+    async def cambiar_mi_contrasena(
+        self, hash_contrasena: str, huella_de_esta_sesion: str, ahora: datetime
+    ) -> None:
+        """Guarda la nueva y anula las demás sesiones abiertas (HU-050, CA-3)."""
+        ...
+
+    async def cambiar_mi_contacto(self, telefono: str | None, correo: str) -> None: ...
 
 
 @dataclass(frozen=True)
@@ -304,6 +331,40 @@ class Pacientes(Protocol):
 
     async def ficha(self, paciente_id: UUID) -> DatosDeLaFicha | None: ...
 
+    async def mio(self) -> UUID | None:
+        """El paciente de la sesión; None si quien pregunta no es paciente."""
+        ...
+
+    async def corregir(
+        self, paciente_id: UUID, datos: DatosDelPaciente
+    ) -> dict[str, list[str | None]]:
+        """Lo que cambió, con el valor anterior y el nuevo (HU-040, CA-3).
+
+        Lanza DocumentoDeOtroPaciente si el documento ya es de otra cuenta y NoEncontrado si el
+        paciente no existe.
+        """
+        ...
+
+
+class Fotos(Protocol):
+    """La clave de la foto de cada usuario en el almacenamiento (HU-049)."""
+
+    async def de_usuario(self, usuario_id: UUID) -> str | None: ...
+
+    async def de_paciente(self, paciente_id: UUID) -> str | None: ...
+
+    async def del_medico(self) -> str | None: ...
+
+    async def guardar(
+        self, usuario_id: UUID, clave: str, de_medico: bool, ahora: datetime
+    ) -> str | None:
+        """Pone o cambia la foto. Devuelve la clave anterior para borrar su archivo."""
+        ...
+
+    async def quitar(self, usuario_id: UUID) -> str | None:
+        """Devuelve la clave que tenía, o None si no tenía foto."""
+        ...
+
 
 @dataclass(frozen=True)
 class NotaAclaratoria:
@@ -390,7 +451,7 @@ class HistoriaClinica(Protocol):
 
     async def buscar_cie10(self, texto: str, limite: int) -> list[tuple[str, str]]: ...
 
-    async def firma_del_medico(self) -> tuple[Firma, str | None]:
+    async def firma_del_medico(self) -> Firma:
         """La firma del médico de la sesión y el hash de su contraseña, para confirmarla."""
         ...
 
@@ -643,6 +704,9 @@ class Trabajo(Protocol):
 
     @property
     def cuentas(self) -> Cuentas: ...
+
+    @property
+    def fotos(self) -> Fotos: ...
 
     @property
     def consultorios(self) -> Consultorios: ...

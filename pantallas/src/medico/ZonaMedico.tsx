@@ -4,17 +4,18 @@ import { useQuery } from "@tanstack/react-query";
 import { Navigate, NavLink, Route, Routes } from "react-router";
 
 import { verConsultorio } from "../api/consultorio";
+import { FOTO_PROPIA } from "../api/perfil";
 import {
   CalendarBlankIcon,
   CalendarCheckIcon,
   ClipboardTextIcon,
   CreditCardIcon,
-  GearIcon,
   SignOutIcon,
   SlidersHorizontalIcon,
   UsersIcon,
 } from "../comunes/iconos";
-import { Ajustes } from "../comunes/Ajustes";
+import { Perfil } from "../comunes/Perfil";
+import { Avatar } from "../comunes/piezas/Avatar";
 import { Marca } from "../comunes/piezas/Marca";
 import { useCerrarSesion } from "../comunes/sesion";
 import { Atencion } from "./Atencion";
@@ -27,16 +28,6 @@ import { Ficha } from "./Ficha";
 import { Hoy } from "./Hoy";
 import { NuevaCita } from "./NuevaCita";
 import { Pacientes } from "./Pacientes";
-
-export function iniciales(nombre: string) {
-  return nombre
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((parte) => parte[0])
-    .join("")
-    .toUpperCase();
-}
 
 // Panel del médico, como en el lienzo (Médico · Hoy): menú a la izquierda y, abajo, quién
 // está conectado. Bitácora aparece como "Pronto" hasta que exista (HU-037). Cobro emite la
@@ -67,10 +58,6 @@ export default function ZonaMedico() {
             <SlidersHorizontalIcon aria-hidden="true" />
             Configuración
           </NavLink>
-          <NavLink to="/medico/ajustes" className="zona-medico__enlace">
-            <GearIcon aria-hidden="true" />
-            Ajustes
-          </NavLink>
           <span className="zona-medico__enlace zona-medico__enlace--pronto" aria-disabled="true">
             <ClipboardTextIcon aria-hidden="true" />
             <span className="zona-medico__texto">Bitácora</span>
@@ -92,14 +79,18 @@ export default function ZonaMedico() {
         <Route path="cobro" element={<Cobro />} />
         <Route path="configuracion" element={<Configuracion />} />
         <Route path="consultorio" element={<DatosDelConsultorio />} />
-        <Route path="ajustes" element={<Ajustes className="zona-medico__contenido zona-medico__contenido--angosto" />} />
+        <Route
+          path="perfil"
+          element={<Perfil className="zona-medico__contenido zona-medico__contenido--angosto" />}
+        />
+        <Route path="ajustes" element={<Navigate to="/medico/perfil" replace />} />
         <Route path="*" element={<Navigate to="/medico" replace />} />
       </Routes>
     </div>
   );
 }
 
-/** El médico conectado, con su registro profesional y el botón para salir. */
+/** El médico conectado: abre su perfil (HU-048, CA-1); al lado, el botón para salir. */
 function QuienEsta() {
   const consultorio = useQuery({ queryKey: ["consultorio"], queryFn: verConsultorio });
   const cerrar = useCerrarSesion();
@@ -110,15 +101,15 @@ function QuienEsta() {
 
   return (
     <div className="zona-medico__quien">
-      <span className="zona-medico__avatar" aria-hidden="true">
-        {iniciales(nombre)}
-      </span>
-      <div className="zona-medico__datos">
-        <span className="zona-medico__nombre">{nombre}</span>
-        {datos?.registro_profesional && (
-          <span className="zona-medico__registro">{datos.registro_profesional}</span>
-        )}
-      </div>
+      <NavLink to="/medico/perfil" className="zona-medico__perfil" aria-label={`Mi perfil, ${nombre}`}>
+        <Avatar ruta={FOTO_PROPIA} nombre={nombre} />
+        <span className="zona-medico__datos">
+          <span className="zona-medico__nombre">{nombre}</span>
+          <span className="zona-medico__registro">
+            {datos?.registro_profesional ?? "Mi perfil"}
+          </span>
+        </span>
+      </NavLink>
       <button type="button" className="zona-medico__salir" aria-label="Cerrar sesión" onClick={cerrar}>
         <SignOutIcon aria-hidden="true" />
       </button>

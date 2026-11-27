@@ -17,6 +17,7 @@ from vitalia.casos_de_uso.historia_clinica import Atenciones
 from vitalia.casos_de_uso.ingresar import Ingresar
 from vitalia.casos_de_uso.listar_citas import ListarCitas
 from vitalia.casos_de_uso.mover_cita import MoverCita
+from vitalia.casos_de_uso.perfil import Perfil
 from vitalia.casos_de_uso.poner_en_marcha import PonerEnMarcha
 from vitalia.casos_de_uso.preguntar_al_asistente import PreguntarAlAsistente
 from vitalia.casos_de_uso.registrar_asistencia import RegistrarAsistencia
@@ -71,6 +72,7 @@ class CasosDeUso:
     atenciones: Atenciones
     sugerir_campos: SugerirCampos
     cobros: Cobros
+    perfil: Perfil
 
 
 @dataclass(frozen=True)

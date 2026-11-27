@@ -381,7 +381,3 @@ class AtencionYaAbierta(Exception):
 
 class AtencionCerrada(Exception):
     """Una atención cerrada no se modifica: se corrige con una nota aclaratoria."""
-
-
-class ContrasenaIncorrecta(Exception):
-    """La contraseña con que se quiso firmar no es la del médico."""

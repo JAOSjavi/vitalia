@@ -16,36 +16,31 @@ const OPCIONES: { tema: Tema; nombre: string; detalle: string; icono: ReactNode 
   { tema: "oscuro", nombre: "Oscuro", detalle: "Fondo oscuro y letra clara.", icono: <MoonIcon aria-hidden="true" /> },
 ];
 
-/** Ajustes de la pantalla, iguales para el paciente y el médico (D-34). */
-export function Ajustes({ className = "" }: { className?: string }) {
+/** La apariencia, igual para el paciente y el médico (D-34). Vive en el perfil desde D-37. */
+export function SelectorDeTema() {
   const [tema, cambiar] = useTema();
   return (
-    <main className={`ajustes ${className}`}>
-      <header className="ajustes__encabezado">
-        <h1>Ajustes</h1>
-      </header>
-      <fieldset className="ajustes__grupo">
-        <legend className="ajustes__titulo">Apariencia</legend>
-        <p className="texto-suave ajustes__ayuda">El cambio se guarda en este dispositivo.</p>
-        <div className="ajustes__opciones">
-          {OPCIONES.map((o) => (
-            <label key={o.tema} className="ajustes__opcion">
-              <input
-                type="radio"
-                name="tema"
-                value={o.tema}
-                checked={tema === o.tema}
-                onChange={() => cambiar(o.tema)}
-              />
-              <span className="ajustes__icono">{o.icono}</span>
-              <span className="ajustes__texto">
-                <span className="ajustes__nombre">{o.nombre}</span>
-                <span className="texto-suave">{o.detalle}</span>
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-    </main>
+    <fieldset className="ajustes__grupo">
+      <legend className="ajustes__titulo">Apariencia</legend>
+      <p className="texto-suave ajustes__ayuda">El cambio se guarda en este dispositivo.</p>
+      <div className="ajustes__opciones">
+        {OPCIONES.map((o) => (
+          <label key={o.tema} className="ajustes__opcion">
+            <input
+              type="radio"
+              name="tema"
+              value={o.tema}
+              checked={tema === o.tema}
+              onChange={() => cambiar(o.tema)}
+            />
+            <span className="ajustes__icono">{o.icono}</span>
+            <span className="ajustes__texto">
+              <span className="ajustes__nombre">{o.nombre}</span>
+              <span className="texto-suave">{o.detalle}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }

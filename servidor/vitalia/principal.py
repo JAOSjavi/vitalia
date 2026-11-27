@@ -42,6 +42,7 @@ from vitalia.casos_de_uso.ingresar import Ingresar
 from vitalia.casos_de_uso.leer_documentos import LeerDocumentos
 from vitalia.casos_de_uso.listar_citas import ListarCitas
 from vitalia.casos_de_uso.mover_cita import MoverCita
+from vitalia.casos_de_uso.perfil import Perfil
 from vitalia.casos_de_uso.poner_en_marcha import PonerEnMarcha
 from vitalia.casos_de_uso.preguntar_al_asistente import Limites, PreguntarAlAsistente
 from vitalia.casos_de_uso.puertos import Facturador, ProveedorIA, Reloj, Vectorizador
@@ -125,7 +126,8 @@ def armar(
         ver_ficha_del_paciente=VerFichaDelPaciente(unidad, autorizador),
         abrir_documento=AbrirDocumento(unidad, autorizador, archivos),
         eliminar_documento=EliminarDocumento(unidad, autorizador, archivos),
-        atenciones=Atenciones(unidad, autorizador, contrasenas, reloj),
+        atenciones=Atenciones(unidad, autorizador, reloj),
+        perfil=Perfil(unidad, autorizador, contrasenas, archivos, reloj),
         cobros=Cobros(unidad, autorizador, facturador or _facturador(configuracion), reloj),
         preguntar_al_asistente=PreguntarAlAsistente(
             unidad, autorizador, vectores, ia or IADeMentira(), reloj, limites
