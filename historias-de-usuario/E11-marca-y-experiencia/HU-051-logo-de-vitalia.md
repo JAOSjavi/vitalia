@@ -26,6 +26,7 @@
 - Se pasó a vector con los guiones de `diseno/marca/`. Los tres tonos se llevaron a la escala del acento de la app: `#1FB8A6`, `#14998C` y `#0A7D72`.
 - En los menús, el ingreso y los íconos va el techo con la M y las manos; el logo completo queda en `pantallas/public/marca/logo-vitalia.svg`. En las pantallas el negro toma el color del texto, así se lee en el tema oscuro.
 - Reemplazó al logo del médico Jaime Lozano, que estuvo unas horas (D-42).
+- **Falta** el logo en Crear cuenta (CA-1) y probar la instalación en un celular de verdad (CA-3).
 
 ## Tareas y actividades
 

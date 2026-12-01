@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha:** 27 de noviembre de 2026
+**Fecha:** 1 de diciembre de 2026
 **Para qué sirve este archivo:** retomar el trabajo sin releer las conversaciones. Léalo primero. El detalle técnico de cada paso del desarrollo está en [estado_desarrollo.md](estado_desarrollo.md).
 
 ---
@@ -15,13 +15,43 @@ Cubre: cuentas, horario y citas de los dos lados, panel del médico, historias c
 
 | Fase | Estado | Detalle |
 |---|---|---|
-| **1. Planificación** | Hecha | Alcance, requisitos, marco normativo, 47 historias en 9 épicas, 219 criterios, 113 tareas, 205 puntos |
+| **1. Planificación** | Hecha | Alcance, requisitos, marco normativo, 51 historias en 10 épicas, 236 criterios, 121 tareas, 216 puntos |
 | **2. Diseño** | Hecha | Arquitectura limpia, modelo de datos con permisos por fila, API, asistente con RAG, pantallas, diagramas, base visual y herramientas |
-| **3. Desarrollo** | **En curso** | 41 de 51 historias hechas o casi; 261 pruebas del servidor y 43 de pantallas en verde. Todo corre en el computador con PostgreSQL en Docker; nada se ha publicado. Sección 3. Bloque 4 en curso: etapas 1 (perfil) y 2 (marca) hechas |
+| **3. Desarrollo** | **En curso** | 30 historias hechas, 14 con algo pendiente y 7 sin empezar, de 51. El 27 de noviembre pasaban 261 pruebas del servidor y 43 de pantallas. Todo corre en el computador con PostgreSQL en Docker; nada se ha publicado. Secciones 2.1 y 3 |
 | **4. Pruebas** | Sin iniciar | Se hace en Render contra los criterios de aceptación |
 | **5. Despliegue** | Sin iniciar | — |
 
-**Código en GitHub:** https://github.com/JAOSjavi/vitalia (privado). Ramas `master` (hasta el bloque 2) y `bloque-3-documentos-e-ia` (todo lo de después). Ver la sección 5.
+**Código en GitHub:** https://github.com/JAOSjavi/vitalia (privado). Ramas `master` (hasta el bloque 2) y `bloque-3-documentos-e-ia` (hasta las facturas). **El bloque 4 está en `bloque-4-perfil-marca-y-voz`, solo en este computador.**
+
+### 2.1 Avance al 1 de diciembre
+
+| Qué | Cuánto |
+|---|---|
+| Historias escritas | 51, en 10 épicas |
+| Hechas | **30** |
+| Con algo pendiente | **14** |
+| Sin empezar | **7** |
+| Planeadas en el bloque 4, todavía sin archivo | 6 (HU-052 a HU-057) |
+| Bloque 4 | Etapas 1 y 2 construidas, con detalles por cerrar. La 0 está a medias y faltan de la 3 a la 7 |
+| Rediseño de la interfaz | Diagnóstico a medias: 22 de 40 con una sola de las dos revisiones ([diseno/11](diseno/11-diagnostico-ui-ux.md)) |
+
+**Corrección.** Este archivo decía "41 de 51 hechas o casi", una cuenta que venía mal desde antes: son 44. Además, al comparar los criterios con el código, la HU-044, la HU-049 y la HU-051 pasaron de hechas a pendientes. Solo se volvieron a revisar esas tres; las demás siguen como estaban anotadas.
+
+### 2.2 Lo que se hizo desde el 26 de noviembre
+
+| Qué | Commit |
+|---|---|
+| Facturas del paciente y detalle de la factura. Se subió el bloque 3 y se abrió la [solicitud de cambio 1](https://github.com/JAOSjavi/vitalia/pull/1) | `a6b3fd1`, en GitHub |
+| Plan del bloque 4, con las decisiones D-37 a D-42 | `b6ea4a5` |
+| Perfil, foto, contraseña, corrección de datos y cierre de la atención sin contraseña | `a8b3ad9` |
+| Logo del médico Jaime Lozano, que después se reemplazó | `02bec12` |
+| Bitácora en un archivo JSON, en lugar de una pantalla (D-43) | `08a6d4d` |
+| Logo de Vitalia (D-44) | `60dd124` |
+| Diagnóstico de la interfaz, solo la primera revisión. No cambió código | [diseno/11](diseno/11-diagnostico-ui-ux.md) |
+
+> **Los cinco commits del bloque 4, de `b6ea4a5` a `60dd124`, solo existen en este computador.** La rama `bloque-4-perfil-marca-y-voz` no se ha subido a GitHub.
+
+Lo que falta, en orden, está en la sección 5.
 
 ## 3. Lo que está hecho
 
@@ -39,8 +69,8 @@ Cubre: cuentas, horario y citas de los dos lados, panel del médico, historias c
 | **Historia clínica del consultorio** (3 nov) | Campos de medicina general adaptados del modelo de oftalmología que entregó el dueño, con la norma de cada uno ([diseno/10](diseno/10-historia-clinica.md), D-33). El médico abre la atención desde Hoy o la ficha, escribe con el asistente al lado y el borrador se guarda solo, completa la identificación, cierra y firma con su contraseña; lo cerrado no cambia y se corrige con notas aclaratorias. La ficha muestra la historia. El paciente ve sus atenciones cerradas en la nueva sección Historia. La zona del paciente ahora también se adapta a computador | `bloque-3-documentos-e-ia` |
 | **Factura electrónica con Factus** (10 nov) | El botón Cobro emite la factura de una cita atendida con Factus, en su ambiente de pruebas (D-35). El médico escribe el valor y cómo pagó; Vitalia arma la factura estándar sin IVA, la DIAN la valida y queda guardado el número, el CUFE y el enlace de consulta. Una sola factura por cita, que no cambia; el PDF se abre desde la lista. Al emitirla se abre su detalle: número, estado ante la DIAN, paciente, concepto, fechas, medio de pago, total, CUFE y los botones Ver PDF, Consultar en la DIAN y Ver en Factus. El paciente tiene la nueva sección **Facturas** (celular y computador) con sus facturas y el mismo detalle; la base no le deja ver las de otros. Cerrar y firmar una atención deja al paciente como atendido y listo para cobrar, aunque se cierre antes de la hora de la cita o desde la ficha sin cita (en ese caso se marca su cita de hoy o la más reciente sin marcar de los últimos 30 días). Sin credenciales en `servidor/.env` las facturas son de mentira y la pantalla lo avisa. `uv run python -m vitalia.principal probar-factus` revisa las credenciales. Probado contra el sandbox el 10 de noviembre: la DIAN validó la factura SETP990035461 de un paciente inventado, con CUFE, enlace público y PDF. Análisis en [planificacion/factura-electronica-viabilidad.html](planificacion/factura-electronica-viabilidad.html) | `bloque-3-documentos-e-ia` |
 | **Sugerencias para la historia** (10 nov) | En la atención, "Completar con los documentos" propone antecedentes personales y familiares, alergias, factores de riesgo y enfermedad actual con lo que dicen los documentos del paciente (HU-047, D-36). Usa `qwen3.7-plus` en modo JSON y la misma búsqueda del asistente; cada dato llega con su documento, página y frase, y solo se muestra si la frase está tal cual en lo enviado. Nada se guarda hasta que el médico pulsa Usar, Agregar al texto o Reemplazar. No sugiere diagnóstico, plan, fórmula, órdenes ni identificación. Con Hernando (paciente 1): los cinco campos correctos, con el dato más reciente, en unos 20 s | `bloque-3-documentos-e-ia` |
-| **Perfil** (27 nov, bloque 4, etapa 1) | Cada usuario tiene su perfil (HU-048, D-37): el paciente lo abre desde Perfil, con su foto, en la barra del celular, y desde un bloque abajo en el menú en computador; el médico, desde su bloque de abajo, que ya existía. Sale el círculo de Inicio y la entrada Ajustes del médico; la apariencia pasó al perfil. En el perfil: los datos (el paciente cambia teléfono y correo confirmando con su contraseña; nombre, documento y fecha de nacimiento solo los corrige el médico), los datos para la historia clínica que el paciente puede completar él mismo (HU-041), la foto con recorte en cuadrado (HU-049: se reduce en el equipo y el servidor le quita la ubicación y los demás metadatos; la ven el paciente y el médico, y la del médico sus pacientes), el cambio de contraseña con sus reglas a la vista, que cierra las demás sesiones (HU-050), y salir. Cinco fallos de contraseña en una hora bloquean los cambios. La foto del paciente aparece en Hoy y en la ficha. En la ficha, "Corregir datos" deja al médico cambiar cualquier dato; la bitácora guarda el antes y el después, y un documento de otra cuenta no se repite y dice de quién es (HU-040). Cerrar una atención ya no pide la contraseña (D-40). Migración 0014 | `bloque-4-perfil-marca-y-voz` |
-| **Marca** (27 nov, bloque 4, etapa 2) | Logo propio de Vitalia (HU-051, D-44), entregado por el dueño y hecho con Gemini: un techo en tres tonos de verde azulado, una M unida a dos manos, la palabra y dos hojas. Se pasó a vector con los tonos del acento de la app; en las pantallas el negro toma el color del texto, así se lee en el tema oscuro. En los menús y el ingreso va el techo con la M junto a "Vitalia"; la pestaña y los íconos del celular (32 a 512) usan el mismo dibujo, y la aplicación se puede agregar a la pantalla de inicio. Reemplazó al logo del médico Jaime Lozano, que se borró (D-42). Fuente y guiones en `diseno/marca/` | `bloque-4-perfil-marca-y-voz` |
+| **Perfil** (27 nov, bloque 4, etapa 1) | Cada usuario tiene su perfil (HU-048, D-37): el paciente lo abre desde Perfil, con su foto, en la barra del celular, y desde un bloque abajo en el menú en computador; el médico, desde su bloque de abajo, que ya existía. Sale el círculo de Inicio y la entrada Ajustes del médico; la apariencia pasó al perfil. En el perfil: los datos (el paciente cambia teléfono y correo confirmando con su contraseña; nombre, documento y fecha de nacimiento solo los corrige el médico), los datos para la historia clínica que el paciente puede completar él mismo (HU-041), la foto con recorte en cuadrado (HU-049: se reduce en el equipo y el servidor le quita la ubicación y los demás metadatos; la ven el paciente y el médico; el servidor también les deja a los pacientes ver la del médico, pero ninguna pantalla la muestra todavía), el cambio de contraseña con sus reglas a la vista, que cierra las demás sesiones (HU-050), y salir. Cinco fallos de contraseña en una hora bloquean los cambios. La foto del paciente aparece en Hoy y en la ficha. En la ficha, "Corregir datos" deja al médico cambiar cualquier dato; la bitácora guarda el antes y el después, y un documento de otra cuenta no se repite y dice de quién es (HU-040). Cerrar una atención ya no pide la contraseña (D-40). Migración 0014 | `bloque-4-perfil-marca-y-voz` |
+| **Marca** (27 nov, bloque 4, etapa 2) | Logo propio de Vitalia (HU-051, D-44), entregado por el dueño y hecho con Gemini: un techo en tres tonos de verde azulado, una M unida a dos manos, la palabra y dos hojas. Se pasó a vector con los tonos del acento de la app; en las pantallas el negro toma el color del texto, así se lee en el tema oscuro. En los menús y el ingreso va el techo con la M junto a "Vitalia"; la pestaña y los íconos del celular (32 a 512) usan el mismo dibujo, y la aplicación se puede agregar a la pantalla de inicio. Reemplazó al logo del médico Jaime Lozano, que se borró (D-42). Falta ponerlo en Crear cuenta. Fuente y guiones en `diseno/marca/` | `bloque-4-perfil-marca-y-voz` |
 | **Bitácora en JSON** (27 nov) | La bitácora no tiene pantalla (D-43): `uv run python -m vitalia.principal exportar-bitacora --desde AAAA-MM-DD --hasta AAAA-MM-DD [--documento N] [--salida archivo.jsonl]` la saca a un archivo JSON de líneas, un registro por línea, con quién actuó, el paciente, la acción y la hora de Colombia. Por defecto, los últimos 30 días. La tabla sigue siendo la fuente y no se puede modificar; la orden lee con la identidad sistema (migración 0015). Salió "Bitácora · Pronto" del menú. Los archivos exportados no entran al repositorio | `bloque-4-perfil-marca-y-voz` |
 | **Iconos y hovers** (27 oct) | Iconos de Hugeicons en trazo redondeado, elegidos entre siete bibliotecas (D-31). Respuesta sutil al pasar el cursor en todos los botones: color y sombra en 150 ms y elevación de 1 px | `bloque-3-documentos-e-ia` |
 | **Mundo visual nuevo** (3 nov) | Rediseño con Impeccable (D-34): el dueño eligió el "muro de títulos" en la página de decisión. Lo que sigue se presenta en un mosaico con borde verde azulado (la próxima cita del paciente, quien sigue en Hoy); títulos en Antonio; tema claro y oscuro en la nueva pestaña Ajustes de los dos usuarios, que por defecto sigue al dispositivo. Movimiento: el mosaico de lo que sigue enciende su borde al aparecer, la fila señalada crece y las vecinas bajan, los botones se hunden al presionar y el cambio de tema se funde. Ninguna pantalla cambió de estructura. El contrato está en `.impeccable/surfaces/` y el sistema en `DESIGN.md` | `bloque-3-documentos-e-ia` |
@@ -49,14 +79,19 @@ Cubre: cuentas, horario y citas de los dos lados, panel del médico, historias c
 
 | Estado | Historias |
 |---|---|
-| **Hechas** | HU-001, HU-002, HU-004, HU-006, HU-007, HU-036 · HU-008, HU-009, HU-010, HU-011, HU-012, HU-013, HU-014, HU-015, HU-016, HU-017, HU-018, HU-021, HU-023 · HU-028, HU-029, HU-031, HU-033, HU-034 · HU-042, HU-044, HU-045, HU-047 · HU-048, HU-049, HU-050, HU-051 · HU-037 |
-| **Hechas con algo pendiente** | HU-026 (reemplazada por D-35: factura con Factus en el ambiente de pruebas; faltan la nota crédito para anular, el precio por tipo de cita y la factura del sector salud) · HU-003 (falta aceptar una versión nueva del texto y verla en el perfil) · HU-020 (falta la tarjeta de tratamiento) · HU-022 (falta mostrar el tiempo libre y crear la cita tocando un espacio) · HU-025 (faltan los tratamientos en la ficha) · HU-027 (los archivos van a una carpeta local; falta R2 con enlace firmado de 15 minutos) · HU-030 (el documento abre en otra pestaña en su página; falta el visor propio con la frase resaltada) · HU-032 (la casilla está en el registro; falta cambiarla después y que al autorizar se lean los documentos pendientes) · HU-040 (falta el aviso al correo anterior cuando el médico cambia el correo o el documento, CA-5; espera el servicio de correo) · HU-041 (falta la lista oficial de municipios; hoy se escribe a mano) · HU-043 (falta cargar el CIE-10 oficial completo; hay 110 frecuentes) |
+| **Hechas** | HU-001, HU-002, HU-004, HU-006, HU-007, HU-036 · HU-008, HU-009, HU-010, HU-011, HU-012, HU-013, HU-014, HU-015, HU-016, HU-017, HU-018, HU-021, HU-023 · HU-028, HU-029, HU-031, HU-033, HU-034 · HU-042, HU-045, HU-047 · HU-048, HU-050 · HU-037 |
+| **Hechas con algo pendiente** | HU-026 (reemplazada por D-35: factura con Factus en el ambiente de pruebas; faltan la nota crédito para anular, el precio por tipo de cita y la factura del sector salud) · HU-003 (falta aceptar una versión nueva del texto y verla en el perfil) · HU-020 (falta la tarjeta de tratamiento) · HU-022 (falta mostrar el tiempo libre y crear la cita tocando un espacio) · HU-025 (faltan los tratamientos en la ficha) · HU-027 (los archivos van a una carpeta local; falta R2 con enlace firmado de 15 minutos) · HU-030 (el documento abre en otra pestaña en su página; falta el visor propio con la frase resaltada) · HU-032 (la casilla está en el registro; falta cambiarla después y que al autorizar se lean los documentos pendientes) · HU-040 (falta el aviso al correo anterior cuando el médico cambia el correo o el documento, CA-5; espera el servicio de correo) · HU-041 (falta la lista oficial de municipios; hoy se escribe a mano) · HU-043 (falta cargar el CIE-10 oficial completo; hay 110 frecuentes) · HU-044 (faltan el aviso de atenciones abiertas hace más de 24 horas, CA-6, y que la atención cerrada entre al asistente, CA-7) · HU-049 (ninguna pantalla del paciente muestra la foto del médico, CA-3) · HU-051 (falta el logo en Crear cuenta, CA-1) |
 | **Sin empezar** | HU-005 recuperar contraseña · HU-019 avisos por correo · HU-024 registrar paciente desde el panel · HU-035 resumen del paciente · HU-038 y HU-039 tratamientos · HU-046 copia de la historia clínica en PDF |
 
 ### 3.3 Lo que se probó
 
-- **Servidor:** 261 pruebas en verde contra PostgreSQL 18 con `pgvector` en Docker, una o más por criterio de aceptación. Las 15 migraciones se aplican, se deshacen y se vuelven a aplicar.
-- **Pantallas:** 43 pruebas en verde y construcción sin errores.
+- **Servidor** (27 nov): 261 pruebas en verde contra PostgreSQL 18 con `pgvector` en Docker, una o más por criterio de aceptación. Las 15 migraciones se aplican, se deshacen y se vuelven a aplicar.
+- **Pantallas** (27 nov, con el logo de Vitalia): 43 pruebas en verde y construcción sin errores.
+- **Perfil, marca y bitácora** (27 nov):
+  - **En el navegador:** abrir el perfil de los dos usuarios, poner una foto con su recorte y verla en el menú y en la ficha, y abrir la corrección de datos sin guardarla. La barra del celular con Perfil, sin desplazamiento lateral. El logo de Vitalia en el menú y el ingreso en tema oscuro, y en el ingreso en celular con tema claro.
+  - **Contra la base de Docker:** la orden `exportar-bitacora`, con y sin el documento de un paciente.
+  - **Solo con pruebas automáticas:** cambiar la contraseña y el contacto, guardar una corrección, completar la identificación, quitar la foto y cerrar una atención sin contraseña.
+  - **Sin probar:** tomar la foto con la cámara e instalar la aplicación, las dos en un celular de verdad.
 - **En el navegador**, contra la API y la base de Docker: registro e ingreso; agendar, mover y cancelar; Hoy con asistencia; calendario en sus tres vistas; bloquear un día con citas (las lista y no guarda) y sin citas (guarda y aparece); subir documentos y verlos; ficha del paciente.
 - **Historia clínica, en el navegador** contra la API y la base de Docker (3 nov): abrir la atención desde la ficha, guardado del borrador al salir de cada campo, temperatura imposible marcada en rojo, búsqueda CIE-10 y diagnóstico principal, cierre rechazado con la lista de lo que faltaba, identificación completada, cierre y firma con contraseña, vista de solo lectura y nota aclaratoria; el paciente la ve en celular (lista y detalle) y en computador (lado a lado). La pantalla de atención en celular, con pestañas Atención y Asistente, sin desplazamiento lateral.
 - **Sugerencias para la historia, con Qwen** (10 nov), en la atención abierta de Hernando: los cinco campos coinciden con su tercer control (losartán, amlodipino y atorvastatina; ibuprofeno con angioedema; exfumador desde el 05/07/2026), sin traer datos de otros pacientes. La primera versión de las instrucciones tardaba casi 60 s porque el modelo copiaba párrafos enteros como frase; con frases cortas baja a unos 20 s. Si el modelo recorta una frase con "...", cada pedazo se comprueba aparte. En el navegador: pedir, usar en un campo vacío, reemplazar en uno con texto y descartar; el borrador se guarda solo al usar. Sin desplazamiento lateral en celular.
@@ -76,39 +111,70 @@ En orden de urgencia. Ninguna clave pasa por el chat ni entra al repositorio: to
 | 5 | **Crear el espacio en Cloudflare R2** (`vitalia-dev`, con una clave limitada a ese espacio) | Guardar los documentos fuera del computador y abrirlos con enlace firmado | Misma sección 3 |
 | 6 | **Tablero Kanban en Jira** | Seguir las historias. El proyecto que existe es de tipo Scrum | No frena el código |
 | 7 | **Un abogado y un médico** | Antes de usar datos reales (sección 9) | No frenan el desarrollo |
-| 8 | **Revisar el lienzo** | El tablero "Paciente · Inicio" del artefacto quedó borrado salvo la barra de abajo. La copia completa está en `diseno/lienzo/Main.dc.html`. Decir si se borró a propósito | — |
+| 8 | **Decidir el rediseño de la interfaz** | Saber si es completo o por partes | Después de terminar el diagnóstico. Preguntas en la sección 8 de [diseno/11](diseno/11-diagnostico-ui-ux.md) |
+| 9 | **Comprar un dominio** | Publicar la aplicación y entrar con Google (etapas 3 y 5) | — |
+| 10 | **Cuenta de Twilio**, con un número colombiano para el agente | SMS y agente de voz (etapas 4 y 6) | El número pide un comprobante de dirección en su ciudad |
+| 11 | **Proyecto en Google Cloud** | Entrar con Google (etapa 5) | También hace falta una página de privacidad publicada |
+| 12 | **Confirmar ElevenLabs y crear la cuenta** | Agente de voz (etapa 6) | Se recomendó en lugar de Dapta y sigue como supuesto (S-29) |
+| 13 | **Revisar el lienzo** | El tablero "Paciente · Inicio" del artefacto quedó borrado salvo la barra de abajo. La copia completa está en `diseno/lienzo/Main.dc.html`. Decir si se borró a propósito | — |
 
 ## 5. Lo que sigue
 
-**Bloque 4, planeado el 26 de noviembre:** perfil con datos, foto y contraseña; el logo de Vitalia; despliegue; entrar con SMS y con Google; y un agente de voz con ElevenLabs para que los pacientes registrados gestionen sus citas por teléfono. Decisiones D-37 a D-42. El orden, las historias HU-048 a HU-057 y lo que se necesita del dueño están en [planificacion/06-bloque-4.md](planificacion/06-bloque-4.md). La lista de 5.1 a 5.4 sigue valiendo y entra en ese orden donde corresponde. **Etapa 1 (perfil) hecha el 27 de noviembre**, en la rama `bloque-4-perfil-marca-y-voz`. **Etapa 2 (marca) hecha el 27 de noviembre.** Sigue la etapa 3, el despliegue: hacen falta las cuentas de Render y Cloudflare y un dominio. El bloque 3 espera su unión a `master` en la [solicitud de cambio 1](https://github.com/JAOSjavi/vitalia/pull/1).
+**Bloque 4.** El orden, las historias y sus criterios están en [planificacion/06-bloque-4.md](planificacion/06-bloque-4.md), y las decisiones van de D-37 a D-44. Todo está en la rama `bloque-4-perfil-marca-y-voz`.
+
+| Etapa | Estado | Qué falta |
+|---|---|---|
+| 0 · Bases | A medias | Unir el bloque 3 a `master`. Escribir el borrador de la versión 2 del texto de autorización antes de la etapa 4 |
+| 1 · Perfil | Construida | Mostrarle al paciente la foto del médico (HU-049), el aviso al correo anterior (HU-040) y la lista de municipios (HU-041) |
+| 2 · Marca | Construida | El logo en Crear cuenta (HU-051) y probar la instalación en un celular, cuando la aplicación esté publicada |
+| 3 · Despliegue | Sin empezar | Cuentas de Render y Cloudflare, y un dominio |
+| 4 · Ingreso por SMS | Sin empezar | Etapa 3 y cuenta de Twilio |
+| 5 · Ingreso con Google | Sin empezar | Etapa 3 y proyecto en Google Cloud |
+| 6 · Agente de voz | Sin empezar | Etapas 3 y 4, cuenta de ElevenLabs y número colombiano en Twilio |
+| 7 · Detalles de interfaz | Sin empezar | Elegirlos. Varios coinciden con el diagnóstico, así que conviene decidirlos junto con el rediseño |
 
 ### 5.1 Inmediato, sin depender de nadie
 
-1. **Unir el bloque 3 a `master`.** Abrir en GitHub una solicitud de cambio de `bloque-3-documentos-e-ia` hacia `master`, revisarla y unirla. Las pruebas automáticas de `.github/workflows/pruebas.yml` deberían correr ahí por primera vez.
-2. **Terminar lo que el bloque 3 dejó a medias:**
-   - Cambiar la autorización de IA desde el perfil o desde Mis documentos, y que al autorizar entren a la cola los documentos sin leer y los legibles (HU-032).
+1. **Subir a GitHub la rama del bloque 4.** Sus cinco commits no tienen otra copia. Al subirla, las pruebas automáticas corren solas.
+2. **Unir el bloque 3 a `master`** con la [solicitud de cambio 1](https://github.com/JAOSjavi/vitalia/pull/1). Sigue abierta, con sus dos pruebas en verde y sin conflictos.
+3. **Corregir lo que quedó incompleto:**
+   - **HU-049:** el perfil del médico dice que sus pacientes ven su foto en el inicio, y **eso hoy es falso**. Hay que mostrarla o quitar la frase.
+   - **HU-051:** poner el logo en Crear cuenta.
+   - **HU-044:** avisar en Hoy cuando una atención lleva más de 24 horas abierta (CA-6).
+4. **Terminar el diagnóstico de la interfaz y decidir el rediseño.** Los pasos y las preguntas están en las secciones 7 y 8 de [diseno/11](diseno/11-diagnostico-ui-ux.md).
+5. **Poner al día los documentos:**
+   - `PRODUCT.md` y `DESIGN.md`, antes de rediseñar. Todavía dicen "Vitalia Salud", "No hay logo", "Ajustes" y que la historia se firma con contraseña.
+   - El [modelo de datos](diseno/02-modelo-de-datos.md) y la [API](diseno/03-api.md), que no incluyen el perfil, las fotos ni la exportación de la bitácora (migraciones 0014 y 0015).
+   - [estado_desarrollo.md](estado_desarrollo.md), que llega hasta el 3 de noviembre.
+6. **Decidir qué hacer con los archivos que no están en git** y que tampoco tienen otra copia:
+   - `auditoria-normativa-salud-vitalia.md` y `errores-criticos-y-requisitos-legales.md`.
+   - `.github/agents`, `.github/hooks` y `.github/skills`.
+   - `.impeccable/config.json`, `.impeccable/mocks`, `.impeccable/review` y `pantallas/.impeccable`.
+   - `servidor/pytest-of-Javier`, una carpeta que dejan las pruebas.
+7. **Terminar lo que el bloque 3 dejó a medias:**
+   - Cambiar la autorización de IA desde el perfil o desde Mis documentos, y que al autorizar entren a la cola los documentos sin leer y los legibles (HU-032). **El registro ya le promete al paciente que puede cambiarla.**
    - Resumen del paciente en la ficha (HU-035): un resumen por documento al indexarlo y uno del paciente hecho con esos resúmenes.
    - Visor propio de documentos con la frase citada resaltada (HU-030).
-3. **Completar el calendario:** mostrar el tiempo libre y crear una cita tocando un espacio (HU-022, CA-1 y CA-2).
+8. **Completar el calendario:** mostrar el tiempo libre y crear una cita tocando un espacio (HU-022, CA-1 y CA-2).
 
-### 5.2 Cuando Qwen esté aprobado
+### 5.2 Medir el asistente con Qwen
 
-4. Correr las preguntas del [README de las historias de prueba](documentos-de-prueba/historias-clinicas/README.md) contra el asistente y medir: cero inventos, origen correcto en al menos nueve de cada diez respuestas y abstención en las preguntas de diagnóstico.
-5. Medir la lectura de las dos fotos.
+9. Correr las preguntas del [README de las historias de prueba](documentos-de-prueba/historias-clinicas/README.md) contra el asistente y medir: cero inventos, origen correcto en al menos nueve de cada diez respuestas y abstención en las preguntas de diagnóstico.
+10. Medir la lectura de las dos fotos.
 
 ### 5.3 Cuando existan Render y R2
 
-6. Adaptador de R2 con enlace firmado de 15 minutos (HU-027). Hoy los archivos van a `servidor/.archivos/` con un adaptador que cumple el mismo puerto.
-7. Conectar a Render, crear `vitalia_api` sin privilegios, activar `pgvector` y correr las pruebas contra esa base. Despeja si los permisos por fila funcionan allá.
-8. Publicar API y pantallas en Render y comprobar que la cookie de sesión funciona entre los dos.
+11. Adaptador de R2 con enlace firmado de 15 minutos (HU-027). Hoy los archivos van a `servidor/.archivos/` con un adaptador que cumple el mismo puerto.
+12. Conectar a Render, crear `vitalia_api` sin privilegios, activar `pgvector` y correr las pruebas contra esa base. Despeja si los permisos por fila funcionan allá.
+13. Publicar la API y las pantallas en Render como un solo servicio, en la misma dirección (etapa 3 del [bloque 4](planificacion/06-bloque-4.md)), y comprobar el ingreso. Esa preparación se analizó el 17 de noviembre, pero no se ha escrito ningún archivo de despliegue.
 
 ### 5.4 Historias que faltan, en este orden
 
 | Orden | Historias | Necesita |
 |---|---|---|
 | 1 | Tratamientos: registrarlos y que el paciente los vea (HU-038, HU-039) | — |
-| 2 | Registrar un paciente desde el panel y corregir sus datos (HU-024, HU-040) | HU-024 manda un correo de activación |
-| 3 | Recuperar contraseña y avisos por correo de cambios en la cita (HU-005, HU-019) | Un servicio de correo |
+| 2 | Registrar un paciente desde el panel (HU-024) y avisarle al correo anterior cuando cambien sus datos (HU-040, CA-5) | Un servicio de correo |
+| 3 | Recuperar la contraseña por SMS (HU-005, D-39) y avisos por correo de cambios en la cita (HU-019) | HU-005 va con la etapa 4 del bloque 4. HU-019, un servicio de correo |
 | 4 | Lo que falta de la historia clínica: copia en PDF para el paciente (HU-046), CIE-10 oficial completo, lista de municipios, y que las atenciones cerradas entren al asistente | El médico que revise los campos ([diseno/10](diseno/10-historia-clinica.md)). Las atenciones entran al asistente solo si el paciente aceptó la versión 2 del texto de IA, que falta escribir |
 | 5 | Lo que falta de la factura: nota crédito, precio por tipo de cita, municipios | La factura del sector salud espera la pregunta 6 del marco normativo |
 
@@ -120,6 +186,10 @@ En orden de urgencia. Ninguna clave pasa por el chat ni entra al repositorio: to
 4. En `pantallas/`: `npm run dev -- --port 5174 --strictPort`. Abrir http://localhost:5174.
 
 Cuentas de prueba en la base de Docker, con datos inventados: la médica con cédula 52345678 y la paciente Rosa Elena Duarte con cédula 41652318. Las contraseñas están en `servidor/pruebas/conftest.py` y `pantallas/src/paciente/CrearCuenta.test.tsx`. Hay además cuatro pacientes con las 12 historias de prueba ya subidas e indexadas. Para empezar de cero: `docker compose down -v`.
+
+**Si la aplicación dice "No se pudo conectar",** puede que la base esté apagada, porque no se enciende sola con el computador. Se enciende con `docker compose up -d` en la raíz.
+
+**Archivos de la bitácora.** En `servidor/` quedaron dos exportaciones de prueba, `bitacora-*.jsonl`, con datos inventados. Git no las guarda y se pueden borrar.
 
 **Si Docker Desktop se cierra al arrancar** con "An unexpected error occurred", la causa es un archivo de conexión viejo que queda tras apagar el computador sin cerrar Docker (`engine.sock`, en `AppData\Local\docker-secrets-engine`). Se arregla pulsando **Quit**, renombrando esa carpeta (por ejemplo a `docker-secrets-engine.viejo`) y abriendo Docker otra vez; Docker crea una nueva. **Nunca "Reset to factory defaults"**: borra la base con los pacientes de prueba. Pasó el 26 y el 27 de noviembre.
 
@@ -136,23 +206,29 @@ Si después de instalar un paquete las pantallas salen en blanco, hay que reinic
 | Ingreso | Tipo y número de documento más contraseña. El documento identifica; nunca hace de contraseña (D-20) |
 | Cuentas | Solo adultos (D-21, D-22) |
 | Historia clínica | Dentro del sistema, con lo mínimo de la Resolución 1995 de 1999 para medicina general. Lo cerrado no se modifica (D-24, D-33) |
-| Aspecto | Muro de títulos con acento verde azulado, tema claro y oscuro elegible en Ajustes (D-34, reemplaza en lo visual a D-18 y D-25). Cada pantalla conserva la estructura del lienzo. El médico, en computador; el paciente, en celular y también en computador (D-33). Sistema en [DESIGN.md](DESIGN.md) |
+| Aspecto | Muro de títulos con acento verde azulado, tema claro y oscuro elegible en Perfil (D-34, reemplaza en lo visual a D-18 y D-25). Cada pantalla conserva la estructura del lienzo. El médico, en computador; el paciente, en celular y también en computador (D-33). Sistema en [DESIGN.md](DESIGN.md) |
 | Iconos | Hugeicons, trazo redondeado (D-31, reemplaza D-26) |
+| Marca | Vitalia, con el logo que entregó el dueño (D-44) |
+| Firma de la atención | La sesión del médico con su nombre y su registro, sin volver a pedir la contraseña (D-40). Sigue abierta la pregunta 7 para el abogado |
+| Bitácora | En la base, sin cambios ni borrados. Se consulta exportándola a JSON (D-43) |
 
-Todas las decisiones (D-01 a D-36) y supuestos están en [04-decisiones-y-supuestos.md](planificacion/04-decisiones-y-supuestos.md).
+Todas las decisiones (D-01 a D-44) y supuestos están en [04-decisiones-y-supuestos.md](planificacion/04-decisiones-y-supuestos.md).
 
 ## 8. Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
 | Alcance, requisitos, marco normativo, decisiones y Kanban | [planificacion/](planificacion/) |
-| 47 historias con criterios y tareas, y su orden | [historias-de-usuario/](historias-de-usuario/) y [RELACIONES.md](historias-de-usuario/RELACIONES.md) |
+| 51 historias con criterios y tareas, y su orden | [historias-de-usuario/](historias-de-usuario/) y [RELACIONES.md](historias-de-usuario/RELACIONES.md) |
 | Arquitectura, modelo de datos, API, asistente, pantallas, diagramas, base visual y herramientas | [diseno/01](diseno/01-arquitectura.md) a [diseno/09](diseno/09-herramientas-y-entrega.md) |
 | Cómo se construye el asistente, paso a paso | [diseno/07-como-se-construye-el-asistente.md](diseno/07-como-se-construye-el-asistente.md) |
 | Copia de los tableros del lienzo | [diseno/lienzo/](diseno/lienzo/) |
+| Plan del bloque 4, por etapas | [planificacion/06-bloque-4.md](planificacion/06-bloque-4.md) |
+| Diagnóstico de la interfaz antes del rediseño, a medias | [diseno/11-diagnostico-ui-ux.md](diseno/11-diagnostico-ui-ux.md) |
+| Fuente del logo y guiones para regenerarlo | [diseno/marca/](diseno/marca/) |
 | Campos de la historia clínica de medicina general y su norma | [diseno/10-historia-clinica.md](diseno/10-historia-clinica.md) |
 | Historias clínicas inventadas para probar el asistente, con sus preguntas | [documentos-de-prueba/historias-clinicas/](documentos-de-prueba/historias-clinicas/) |
-| Servidor: capas, migraciones (`0001` a `0010`) y pruebas | `servidor/` |
+| Servidor: capas, migraciones (`0001` a `0015`) y pruebas | `servidor/` |
 | Pantallas | `pantallas/`. Colores y temas en `src/comunes/estilos/variables.css`, movimiento en `src/comunes/estilos/hovers.css`, tema en `src/comunes/tema.ts`, iconos en `src/comunes/iconos.tsx` |
 | Pruebas automáticas de GitHub | `.github/workflows/pruebas.yml` |
 | Detalle técnico de cada paso del desarrollo | [estado_desarrollo.md](estado_desarrollo.md) |
@@ -171,8 +247,8 @@ El artefacto "Vitalia Salud", de agosto, es el demo de la versión anterior y no
 
 Todo se construye y se prueba con datos inventados. Para atender pacientes reales hace falta:
 
-1. **La respuesta del abogado** a las preguntas 2 (datos fuera de Colombia), 5 (envío del Resumen Digital de Atención) y 7 (firma de la historia clínica) del [marco normativo](planificacion/03-marco-normativo.md), y su revisión de los textos de autorización (versión 1 en `servidor/migraciones/textos/`; la versión 2, que incluye las atenciones, falta escribirla).
-2. **Contrato de tratamiento de datos** con Alibaba, Render y Cloudflare.
+1. **La respuesta del abogado** a las preguntas 2 (datos fuera de Colombia), 5 (envío del Resumen Digital de Atención) y 7 (firma de la historia clínica) del [marco normativo](planificacion/03-marco-normativo.md), y su revisión de los textos de autorización (versión 1 en `servidor/migraciones/textos/`; falta escribir la versión 2, con las atenciones y con Google, Twilio y ElevenLabs si se usan).
+2. **Contrato de tratamiento de datos** con Alibaba, Render y Cloudflare, y con Google, Twilio y ElevenLabs cuando entren.
 3. **Un médico que revise los campos** de la historia clínica.
 4. **Respaldo de largo plazo:** la historia clínica se conserva 15 años y Render restaura pocos días.
 5. **Cerrar el acceso a la base** a las direcciones que la necesitan y pasarla al plan pago.
@@ -184,7 +260,10 @@ Todo se construye y se prueba con datos inventados. Para atender pacientes reale
 | Servicios en la nube | Nada ha corrido contra Render ni R2. De Qwen solo los vectores |
 | Respuestas del asistente con Qwen | Responden desde el 3 de noviembre; falta medirlas con las 20 preguntas de prueba. Con NVIDIA (D-32) fueron 19 de 20 bien |
 | Lectura de fotos | El adaptador existe; sin medir con fotos reales |
-| Pruebas automáticas de GitHub | Escritas; no han corrido porque ninguna rama ha pasado por una solicitud de cambio |
+| Pruebas automáticas de GitHub | Pasaron con el bloque 3, en la solicitud de cambio 1. Con el bloque 4 no han corrido, porque la rama no se ha subido |
+| Historias marcadas como hechas | El 1 de diciembre solo se compararon con el código la HU-044, la HU-049 y la HU-051, y a las tres les faltaba algo. Conviene revisar las demás antes de la fase de Pruebas |
+| Diagnóstico de la interfaz | Falta el detector automático, y varios hallazgos no tienen una segunda comprobación ([diseno/11](diseno/11-diagnostico-ui-ux.md), sección 6) |
+| Apagado de la base el 27 de noviembre | A las 5:33 p. m. recibió una orden de apagado normal, en plena revisión. No se sabe qué la envió |
 | Permisos por fila en Render | Falta confirmar que el usuario por defecto no sea superusuario, porque ese se salta los permisos |
 | `pgvector` en Render | Su documentación dice que se activa; sin probar |
 | `pypdfium2` | Lee bien las 12 historias de prueba; falta probarlo con PDF de otras fuentes |

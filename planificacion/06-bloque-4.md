@@ -56,7 +56,7 @@ También va aquí el cierre de la atención sin contraseña (D-40), que es un ca
 
 ### Etapa 2 · Marca
 
-HU-051. Hecha el 27 de noviembre con el logo de Vitalia que entregó el dueño (D-44): el techo con la M y las manos junto al nombre Vitalia, en los menús, el ingreso, la pestaña y los íconos del celular.
+HU-051. Construida el 27 de noviembre; falta el logo en Crear cuenta (CA-1). Se hizo con el logo de Vitalia que entregó el dueño (D-44): el techo con la M y las manos junto al nombre Vitalia, en los menús, el ingreso, la pestaña y los íconos del celular.
 
 ### Etapa 3 · Despliegue
 
@@ -160,7 +160,7 @@ Se suman las que ya existían y se completan aquí: HU-005, HU-027, HU-040 y HU-
 
 ### HU-051 · Logo de Vitalia en la aplicación
 
-Hecha. Criterios y cómo quedó en [su archivo](../historias-de-usuario/E11-marca-y-experiencia/HU-051-logo-de-vitalia.md).
+Construida; falta el logo en Crear cuenta (CA-1). Criterios y cómo quedó en [su archivo](../historias-de-usuario/E11-marca-y-experiencia/HU-051-logo-de-vitalia.md).
 
 ### HU-052 · Entrar con un código por SMS
 
