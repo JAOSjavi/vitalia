@@ -21,7 +21,7 @@ Cubre: cuentas, horario y citas de los dos lados, panel del médico, historias c
 | **4. Pruebas** | Sin iniciar | Se hace en Render contra los criterios de aceptación |
 | **5. Despliegue** | Sin iniciar | — |
 
-**Código en GitHub:** https://github.com/JAOSjavi/vitalia (privado). Ramas `master` (hasta el bloque 2) y `bloque-3-documentos-e-ia` (hasta las facturas). **El bloque 4 está en `bloque-4-perfil-marca-y-voz`, solo en este computador.**
+**Código en GitHub:** https://github.com/JAOSjavi/vitalia (privado). Ramas `master` (hasta el bloque 2), `bloque-3-documentos-e-ia` (hasta las facturas) y `bloque-4-perfil-marca-y-voz` (lo más reciente, subida el 1 de diciembre).
 
 ### 2.1 Avance al 1 de diciembre
 
@@ -49,7 +49,7 @@ Cubre: cuentas, horario y citas de los dos lados, panel del médico, historias c
 | Logo de Vitalia (D-44) | `60dd124` |
 | Diagnóstico de la interfaz, solo la primera revisión. No cambió código | [diseno/11](diseno/11-diagnostico-ui-ux.md) |
 
-> **Los cinco commits del bloque 4, de `b6ea4a5` a `60dd124`, solo existen en este computador.** La rama `bloque-4-perfil-marca-y-voz` no se ha subido a GitHub.
+La rama `bloque-4-perfil-marca-y-voz` se subió a GitHub el 1 de diciembre, con los commits del bloque 4 y este avance. Todavía no tiene solicitud de cambio.
 
 Lo que falta, en orden, está en la sección 5.
 
@@ -135,7 +135,7 @@ En orden de urgencia. Ninguna clave pasa por el chat ni entra al repositorio: to
 
 ### 5.1 Inmediato, sin depender de nadie
 
-1. **Subir a GitHub la rama del bloque 4.** Sus cinco commits no tienen otra copia. Al subirla, las pruebas automáticas corren solas.
+1. **Confirmar que las pruebas automáticas pasen con el bloque 4.** Corren en cada subida, y el resultado está en la pestaña Actions de GitHub. Su solicitud de cambio se abre después de unir el bloque 3.
 2. **Unir el bloque 3 a `master`** con la [solicitud de cambio 1](https://github.com/JAOSjavi/vitalia/pull/1). Sigue abierta, con sus dos pruebas en verde y sin conflictos.
 3. **Corregir lo que quedó incompleto:**
    - **HU-049:** el perfil del médico dice que sus pacientes ven su foto en el inicio, y **eso hoy es falso**. Hay que mostrarla o quitar la frase.
@@ -260,7 +260,7 @@ Todo se construye y se prueba con datos inventados. Para atender pacientes reale
 | Servicios en la nube | Nada ha corrido contra Render ni R2. De Qwen solo los vectores |
 | Respuestas del asistente con Qwen | Responden desde el 3 de noviembre; falta medirlas con las 20 preguntas de prueba. Con NVIDIA (D-32) fueron 19 de 20 bien |
 | Lectura de fotos | El adaptador existe; sin medir con fotos reales |
-| Pruebas automáticas de GitHub | Pasaron con el bloque 3, en la solicitud de cambio 1. Con el bloque 4 no han corrido, porque la rama no se ha subido |
+| Pruebas automáticas de GitHub | Pasaron con el bloque 3, en la solicitud de cambio 1. Con el bloque 4 corrieron por primera vez al subir la rama, el 1 de diciembre; falta confirmar el resultado |
 | Historias marcadas como hechas | El 1 de diciembre solo se compararon con el código la HU-044, la HU-049 y la HU-051, y a las tres les faltaba algo. Conviene revisar las demás antes de la fase de Pruebas |
 | Diagnóstico de la interfaz | Falta el detector automático, y varios hallazgos no tienen una segunda comprobación ([diseno/11](diseno/11-diagnostico-ui-ux.md), sección 6) |
 | Apagado de la base el 27 de noviembre | A las 5:33 p. m. recibió una orden de apagado normal, en plena revisión. No se sabe qué la envió |
